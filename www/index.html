@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رفيق الطالب SBA - المنصة الجامعية الشاملة 1275</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--bg:#0b1120;--bgimg:radial-gradient(ellipse 46% 52% at 12% 38%,rgba(235,132,86,.26),rgba(235,132,86,.04) 58%,transparent),radial-gradient(ellipse 46% 52% at 88% 42%,rgba(118,136,248,.28),rgba(118,136,248,.05) 58%,transparent),radial-gradient(ellipse 72% 58% at 50% 14%,rgba(44,64,112,.45),rgba(14,21,38,.94) 80%),linear-gradient(180deg,#0d1527,#141f38 50%,#090e1c);--tx:#f8fafc;--mut:rgba(216,225,245,.72);--dim:rgba(203,213,235,.52);--bd:rgba(255,255,255,.14);--bd2:rgba(255,255,255,.28);--card:rgba(22,31,52,.54);--card2:rgba(255,255,255,.06);--fld:rgba(10,15,29,.62);--sh:0 24px 60px rgba(4,8,20,.46),inset 0 1px 0 rgba(255,255,255,.16);--blue:#7688f8;--blue2:#5466e8;--green:#34d399;--warn:#f5b942;--bad:#fb7185;--glow:rgba(84,102,232,.45);--ex-font:20pt;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="light"]{--bg:#eef1fb;--bgimg:radial-gradient(ellipse 50% 50% at 10% 30%,rgba(235,132,86,.2),transparent),radial-gradient(ellipse 50% 50% at 90% 40%,rgba(118,136,248,.24),transparent),linear-gradient(180deg,#f4f6fd,#e9edfa);--tx:#0f172a;--mut:#475569;--dim:#64748b;--bd:rgba(15,23,42,.12);--bd2:rgba(15,23,42,.26);--card:rgba(255,255,255,.72);--card2:rgba(15,23,42,.05);--fld:rgba(255,255,255,.88);--sh:0 18px 44px rgba(60,72,120,.16),inset 0 1px 0 #fff;--blue:#4f5fe0;--blue2:#4150d0;--green:#059669;--warn:#b7791f;--bad:#e11d48;--glow:rgba(79,95,224,.35)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background-color:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:hidden;max-width:100%}
+body{font:400 15px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;color:var(--tx);padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100%}
+body.viewer-open{overflow:hidden !important;height:100dvh !important}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3,.q b,.stats b,.score{font-family:'Alexandria','IBM Plex Sans Arabic',sans-serif;line-height:1.38}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background-image:var(--bgimg)}
+.aurora i{position:absolute;width:48vmax;height:48vmax;border-radius:50%;filter:blur(80px);animation:drift 22s ease-in-out infinite alternate;will-change:transform}
+.aurora i:nth-child(1){background:rgba(235,132,86,.22);top:20%;left:-18vmax}
+.aurora i:nth-child(2){background:rgba(118,136,248,.24);top:30%;right:-18vmax;animation-delay:-9s}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(13,19,36,.78);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border-bottom:1px solid var(--bd);box-shadow:0 12px 36px rgba(4,8,20,.35)}
+:root[data-theme="light"] header{background:rgba(244,246,253,.82)}
+.logo{width:13px;height:13px;border-radius:50%;background:linear-gradient(135deg,#f2795c,#eb6c4e);box-shadow:0 0 14px rgba(235,108,78,.85);font-size:0;flex:none}
+header h1{font-size:16px;font-weight:800;line-height:1.2}header small{color:var(--mut);font-size:10.5px;display:block}
+.grow{flex:1}
+button,input,select,textarea{font:inherit;color:inherit}
+.ic{width:38px;height:38px;border-radius:12px;border:1px solid var(--bd);background:var(--card2);cursor:pointer;font-size:16px;display:grid;place-items:center;transition:transform .2s,background .2s}
+.ic:hover{background:var(--card)}.ic:active{transform:scale(.92)}
+.hdr-sel{padding:5px 8px;border-radius:10px;border:1px solid var(--bd);background:var(--card2);font-size:11.5px;font-weight:700;width:auto}
+
+main{max-width:820px;margin:0 auto;padding:18px 14px}
+.tab{display:none}.tab.on{display:block;animation:tabin .32s ease-out}
+h2{font-size:20px;font-weight:800;margin-bottom:4px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:14px}
+.card{background:var(--card);backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--sh);min-width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(255,255,255,.26);border-radius:13px;padding:9px 15px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-size:13px;text-decoration:none;box-shadow:0 8px 22px var(--glow);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96)}
+.btn.g{background:linear-gradient(135deg,#34d399,#059669);box-shadow:0 8px 22px rgba(52,211,153,.32)}
+.btn.o{background:var(--card2);color:var(--tx);border-color:var(--bd);box-shadow:none}
+.btn.o:hover{background:var(--card);border-color:var(--bd2)}
+.btn.sm{padding:6px 10px;font-size:11.5px;border-radius:10px}
+.btn.bad{background:linear-gradient(135deg,#fb7185,#e11d48);box-shadow:none;padding:5px 9px;font-size:11px;border-radius:9px}
+
+.hero{position:relative;overflow:hidden;color:#f8fafc;background:linear-gradient(160deg,rgba(28,39,68,.78),rgba(15,22,40,.7));backdrop-filter:blur(28px);border:1px solid rgba(139,157,255,.34);border-radius:24px;padding:22px 18px;margin-bottom:14px;box-shadow:0 28px 70px rgba(4,8,20,.5)}
+.hero h2{font-size:22px;line-height:1.45;color:#fff}.hero p{color:rgba(216,225,245,.82);font-size:13.5px;margin:10px 0 16px}
+.hero .tag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-inline-end:7px;animation:pulse 1.8s infinite}
+.route{margin-top:18px}
+.trk{position:relative;height:24px;border-bottom:2px dashed rgba(118,136,248,.5)}
+.tram{position:absolute;bottom:-3px;right:0;font-style:normal;font-size:21px;animation:ride 9s ease-in-out infinite alternate}
+.sts{display:flex;justify-content:space-between;font-size:10px;color:rgba(203,213,235,.75)}
+.sts span::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:#34d399;margin:-4px auto 5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stats div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:9px 6px;text-align:center}
+.stats b{display:block;font-size:22px;font-weight:800;color:#fff}.stats span{font-size:11px;color:rgba(216,225,245,.75)}
+
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:13px;cursor:pointer;text-align:start;width:100%;box-shadow:var(--sh);transition:transform .2s}
+.q:active{transform:scale(.97)}
+.q b{display:block;font-size:14px;margin:2px 0}.q span{font-size:11.5px;color:var(--mut)}
+.q i{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;font-style:normal;font-size:21px;margin-bottom:7px;background:linear-gradient(135deg,rgba(118,136,248,.28),rgba(235,132,86,.2));border:1px solid var(--bd)}
+
+.bar{height:11px;background:var(--card2);border-radius:99px;overflow:hidden;margin:10px 0 14px}
+.bar div{height:100%;background:linear-gradient(90deg,var(--blue),#a5b4fc);border-radius:99px;transition:width .4s}
+.step{display:flex;gap:11px;padding:12px;border:1px solid var(--bd);border-radius:16px;margin-bottom:8px;background:var(--card2)}
+.step.d{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)}.step.d h4{text-decoration:line-through;color:var(--mut)}
+.step input{width:20px;height:20px;accent-color:var(--blue);margin-top:3px;flex:none}
+.step h4{font-size:13.5px;font-family:'Alexandria',sans-serif;font-weight:600}.step p{font-size:12px;color:var(--mut)}
+.step a,.step button.lk{font-size:12px;font-weight:600;color:#a5b4fc;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+
+.seg{display:flex;gap:5px;padding:4px;margin-bottom:12px;background:var(--fld);border:1px solid var(--bd);border-radius:14px;overflow-x:auto}
+.seg button{flex:1;white-space:nowrap;border:1px solid transparent;background:none;border-radius:10px;padding:8px 8px;font-weight:600;cursor:pointer;font-size:12px;color:var(--mut);transition:all .2s}
+.chip,.pill{border:1px solid var(--bd);background:var(--card2);border-radius:99px;font-weight:600;cursor:pointer;color:var(--tx);transition:all .2s}
+.chip{padding:6px 11px;font-size:11.5px}
+.pills{display:flex;gap:7px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;padding:7px 14px;font-size:12.5px}
+.seg button.on,.chip.on,.pill.on{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-color:rgba(255,255,255,.28);box-shadow:0 4px 16px var(--glow)}
+
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:9px 0 4px}
+input,select,textarea{width:100%;padding:8px 10px;border-radius:11px;border:1px solid var(--bd);background:var(--fld);font-size:13px}
+textarea{min-height:70px;resize:vertical;line-height:1.6}
+select option{background:#131b30;color:#fff}
+.res p{font-size:12.5px;margin-top:5px}.ok{color:var(--green);font-weight:600}.no{color:var(--warn)}.bad{color:var(--bad)}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid var(--bd);background:var(--card2);color:var(--tx)}
+.tag.d{border-color:rgba(52,211,153,.42);background:rgba(52,211,153,.14);color:var(--green)}
+.tag.s{border-color:rgba(251,191,36,.42);background:rgba(251,191,36,.14);color:var(--warn)}
+.tag.b{border-color:rgba(118,136,248,.45);background:rgba(118,136,248,.18);color:#a5b4fc}
+
+.loc h3{font-size:14.5px;font-weight:700;margin:8px 0 4px}.loc p{font-size:12px;color:var(--mut)}.loc .st{color:var(--green);font-weight:600;margin-top:5px}
+.loc a{display:flex;margin-top:10px}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;font-size:13.5px}
+.pt h3{font-size:13px;color:#a5b4fc;margin-bottom:5px}.pt p{font-size:13.5px;color:var(--tx)}.pt.g h3{color:var(--green)}.pt.w h3{color:var(--warn)}
+
+/* بناء الشرائح المهيكل + الخانات الأفقية والعمودية + المحاكاة الحية */
+.dropzone{border:2px dashed rgba(118,136,248,.45);border-radius:14px;padding:13px;text-align:center;background:rgba(118,136,248,.06);cursor:pointer}
+.sec-box{border:1px solid var(--bd2);border-radius:16px;padding:13px;background:rgba(255,255,255,.03);margin-bottom:10px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--bd);gap:8px;flex-wrap:wrap}
+.para-item{background:var(--fld);border:1px solid var(--bd);border-radius:13px;padding:11px;margin-top:9px}
+.para-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mut);margin-bottom:7px;gap:6px;flex-wrap:wrap}
+.grid-editor{overflow-x:auto;margin-top:6px;border:1px solid var(--bd2);border-radius:11px;padding:8px;background:rgba(5,7,10,.55)}
+.grid-table{width:100%;border-collapse:collapse;min-width:280px}
+.grid-table th,.grid-table td{padding:3px}
+.grid-table th input{background:rgba(255,214,10,.14);border-color:#FFD60A;color:#FFD60A;font-weight:700;text-align:center;padding:5px 7px;font-size:12px}
+.grid-table td input{background:#0D1117;border-color:rgba(255,255,255,.22);color:#fff;padding:5px 7px;font-size:12px}
+.kv-row{display:grid;grid-template-columns:1fr 110px 34px;gap:6px;margin-bottom:5px;align-items:center}
+.card-kv-row{display:grid;grid-template-columns:1fr 1.5fr 34px;gap:6px;margin-bottom:5px;align-items:center}
+.chat-box{background:#090e1a;border:1px solid rgba(118,136,248,.4);border-radius:14px;padding:11px}
+.chat-msgs{max-height:170px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:9px;padding:4px}
+.c-msg{padding:7px 11px;border-radius:11px;font-size:12px;line-height:1.55;max-width:88%}
+.c-msg.bot{background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);color:#f8fafc;align-self:flex-start}
+.c-msg.usr{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;align-self:flex-end}
+.chat-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px}
+.chat-chips button{background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:99px;padding:4px 9px;font-size:10.5px;cursor:pointer;color:#a5b4fc}
+
+.sim-wrap{margin-top:9px;background:#05070A;border:2px solid #FFD60A;border-radius:11px;padding:9px 11px;color:#FFFFFF;font-family:'Cairo',sans-serif;overflow:hidden}
+.sim-label{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#38BDF8;font-weight:800;margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid rgba(255,214,10,.35)}
+.sim-title{font-size:12.5px;font-weight:900;color:#FFD60A;margin-bottom:5px}
+.sim-ul{list-style:none;padding:0;font-size:11px;line-height:1.5}
+.sim-ul li{position:relative;padding-inline-start:13px;margin-bottom:3px}
+.sim-ul li::before{content:"◄";position:absolute;inset-inline-start:0;color:#FFD60A;font-size:9px}
+.sim-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sim-card{background:#0D1117;border:1.5px solid #38BDF8;border-radius:8px;padding:6px;font-size:10.5px;min-width:0}
+.sim-card b{color:#38BDF8;display:block;font-size:11px}
+.sim-tbl{width:100%;border-collapse:collapse;font-size:10px}
+.sim-tbl th{background:#1A2433;color:#FFD60A;border:1px solid #FFD60A;padding:3px 5px;text-align:start}
+.sim-tbl td{border:1px solid #4A5568;padding:3px 5px;color:#fff}
+.sim-chart-box{position:relative;width:100%;height:155px;background:#0D1117;border:1.5px solid #38BDF8;border-radius:9px;padding:5px}
+.sim-svg-box{width:100%;background:#0D1117;border:1.5px solid #38BDF8;border-radius:9px;padding:4px}
+
+/* شريط التنقل السفلي 7 عناصر */
+nav#nav{position:fixed;inset:auto 6px calc(8px + env(safe-area-inset-bottom,0px));max-width:640px;margin-inline:auto;z-index:25;display:grid;grid-template-columns:repeat(7,1fr);padding:4px;background:rgba(16,23,42,.82);backdrop-filter:blur(24px);border:1px solid var(--bd);border-radius:22px;box-shadow:0 18px 44px rgba(4,8,20,.5)}
+:root[data-theme="light"] nav#nav{background:rgba(255,255,255,.88)}
+nav#nav button{position:relative;z-index:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 1px;color:var(--mut);font-size:9px;font-weight:700;cursor:pointer}
+nav#nav button i{font-style:normal;font-size:17px}nav#nav button.on{color:#fff}
+.ind{position:absolute;top:4px;bottom:4px;left:0;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--blue2));border:1px solid rgba(255,255,255,.3);transition:transform .4s cubic-bezier(.3,1.35,.5,1),width .3s;pointer-events:none}
+
+/* النوافذ المنبثقة */
+.sheet{position:fixed;inset:0;z-index:45;background:rgba(4,8,20,.65);backdrop-filter:blur(8px);display:none}.sheet.on{display:block}
+.sheet>div{position:absolute;inset:env(safe-area-inset-top,0px) 0 0;background-color:var(--bg);background-image:var(--bgimg);overflow-y:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));animation:up .3s ease-out}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.letter{background:#fff;color:#000;border-radius:14px;padding:18px;font-size:12.5px;line-height:1.85;margin:14px 0;box-shadow:0 18px 48px rgba(0,0,0,.45)}
+.letter .c{text-align:center;font-weight:700;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:8px}
+.letter .sg{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-top:18px;font-size:11.5px}
+.app{font-size:12px;padding:9px 11px;border:1px solid var(--bd);border-radius:12px;margin-top:7px;background:var(--card2)}
+.saved-item{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.saved-meta{flex:1 1 200px;min-width:0}
+.saved-actions{display:flex;gap:6px;flex:0 0 auto;align-items:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:linear-gradient(135deg,#34d399,#059669);color:#fff;padding:9px 16px;border-radius:13px;font-weight:600;font-size:12.5px;z-index:10050;display:none;box-shadow:0 10px 26px rgba(52,211,153,.4)}
+
+/* جدول LMD */
+.lmd-tbl{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+.lmd-tbl th{background:var(--card2);padding:6px;border:1px solid var(--bd);text-align:start}
+.lmd-tbl td{padding:4px;border:1px solid var(--bd)}
+.lmd-tbl input{padding:5px 6px;font-size:12px}
+
+/* المرشد الذكي العائم */
+.ai-fab{position:fixed;inset-inline-start:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:30;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#4f46e5);color:#fff;border:2px solid rgba(255,255,255,.35);font-size:21px;cursor:pointer;box-shadow:0 10px 28px rgba(56,189,248,.45);display:grid;place-items:center}
+.ai-drawer{position:fixed;inset-inline-start:14px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:35;width:min(340px,calc(100vw - 28px));background:#0d1426;border:1px solid rgba(56,189,248,.45);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.75);display:none;flex-direction:column;overflow:hidden}
+.ai-drawer.on{display:flex;animation:up .25s ease-out}
+
+/* ==========================================================================
+   عارض الشرائح الاحترافي WCAG AAA (مُصلَح 100%: لا انزياح جانبي عند أول فتح)
+   ========================================================================== */
+.ex-viewer{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  bottom:0;
+  width:100%;
+  height:100dvh;
+  z-index:9999;
+  direction:ltr;
+  background:#05070A;
+  color:#FFFFFF;
+  font-family:'Cairo',sans-serif !important;
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+}
+.ex-viewer.on{display:flex}
+.ex-viewer *{font-family:'Cairo',sans-serif !important}
+
+/* منطقة الشرائح تأخذ المساحة العلوية بالكامل وتترك الأسفل لشريط التحكم */
+.ex-viewport{
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:0;
+}
+.ex-slide{
+  display:none;
+  width:100%;
+  min-height:100%;
+  padding:1.2rem 2rem;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:1rem;
+  box-sizing:border-box;
+}
+.ex-slide.active{display:flex}
+
+.ex-header{width:100%;border-bottom:4px solid #FFD60A;padding-bottom:.65rem;margin-bottom:.6rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem}
+.ex-title{font-size:calc(var(--ex-font) * 1.3);font-weight:900;color:#FFD60A;line-height:1.25;min-width:0;overflow-wrap:break-word}
+.ex-badge{background:#FFD60A;color:#05070A;font-size:calc(var(--ex-font) * 0.78);font-weight:900;padding:.2rem 1rem;border-radius:12px;border:2px solid #FFFFFF;flex:none}
+.ex-body-fill{width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.1rem;min-width:0}
+.ex-slide p,.ex-slide li,.ex-slide td,.ex-slide th,.ex-slide span,.ex-slide div{font-size:var(--ex-font);font-weight:700;line-height:1.5;overflow-wrap:break-word}
+
+.ex-cover-box{width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:4px solid #FFD60A;border-radius:24px;padding:1.6rem;background:radial-gradient(circle at center,#111927 0%,#05070A 100%);min-width:0}
+.ex-cover-uni{font-size:calc(var(--ex-font) * 0.9);color:#38BDF8;font-weight:900}
+.ex-cover-title{font-size:calc(var(--ex-font) * 1.55);font-weight:900;color:#FFD60A;margin:1rem 0;overflow-wrap:break-word;max-width:100%}
+.ex-cover-meta{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.2rem;padding-top:1rem;border-top:3px solid #38BDF8}
+
+.ex-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.ex-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.ex-grid-table-chart{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);gap:1.2rem;align-items:stretch}
+
+@media (max-width:1024px) and (min-width:769px){
+  .ex-grid-3,.ex-cover-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ex-grid-table-chart{grid-template-columns:1fr}
+}
+
+.ex-card{background:#0D1117;border:3px solid #FFD60A;border-radius:18px;padding:1.1rem 1.3rem;min-width:0}
+.ex-card.cyan{border-color:#38BDF8}.ex-card.green{border-color:#4ADE80}
+.ex-card-title{font-size:calc(var(--ex-font) * 1.05);font-weight:900;color:#38BDF8;margin-bottom:.65rem;border-bottom:2px solid rgba(56,189,248,.45);padding-bottom:.3rem}
+ul.ex-list{list-style:none;padding:0}
+ul.ex-list li{position:relative;padding-inline-start:2rem;margin-bottom:.75rem}
+ul.ex-list li::before{content:"◄";position:absolute;inset-inline-start:0;top:0;color:#FFD60A}
+
+.ex-table-wrap{width:100%;overflow-x:auto;border:3px solid #FFD60A;border-radius:16px;background:#0D1117;min-width:0}
+table.ex-table{width:100%;border-collapse:collapse}
+table.ex-table th{background:#1A2433;color:#FFD60A;padding:.65rem .85rem;border:2px solid #FFD60A}
+table.ex-table td{padding:.6rem .85rem;border:2px solid #4A5568;color:#FFFFFF}
+table.ex-table td.num,table.ex-table th.num{text-align:center}
+table.ex-table tr.total-row td{background:#1F2937;color:#FFD60A;border:2px solid #FFD60A}
+
+.ex-chart-box{background:#0D1117;border:3px solid #38BDF8;border-radius:18px;padding:1rem;min-width:0}
+.ex-canvas-wrap{position:relative;width:100%;height:320px}
+.ex-diagram-stage{background:#0D1117;border:3px solid #38BDF8;border-radius:20px;padding:.6rem 1rem;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0}
+svg.ex-svg{width:100%;height:62vh}
+.diagram-node{cursor:pointer}.diagram-node.dimmed-node{opacity:.4}.diagram-node.active-node .node-shape{stroke:#FFD60A!important;stroke-width:7px!important}
+
+#diagram-tooltip{display:none;position:fixed;bottom:76px;left:0;right:0;margin-inline:auto;width:min(900px,92%);background:#090D14;border:3px solid #FFD60A;border-radius:18px;padding:.85rem 1.2rem;z-index:10020;box-shadow:0 16px 40px rgba(0,0,0,.85)}
+#diagram-tooltip.visible{display:block}
+
+/* شريط التحكم السفلي للحاسوب: مدمج وثابت في الأسفل تماماً دون تداخل */
+#bottom-bar{
+  flex:0 0 auto;
+  width:100%;
+  background:#0D1117;
+  border-top:3px solid #FFD60A;
+  padding:.5rem 1.1rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:.5rem;
+  flex-wrap:wrap;
+  z-index:200;
+}
+.nav-group{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.ex-nav-btn{background:#FFD60A;color:#05070A;border:2px solid #FFFFFF;border-radius:10px;padding:.3rem .75rem;font-size:12.5pt;font-weight:900;cursor:pointer}
+.ex-nav-btn:disabled{opacity:.45;cursor:default}
+.ex-nav-btn.cyan{background:#38BDF8}.ex-nav-btn.green{background:#4ADE80}.ex-nav-btn.red{background:#F87171}.ex-nav-btn.white{background:#FFFFFF}
+.ex-font-btn{background:#131B26;color:#FFFFFF;border:2px solid #4ADE80;border-radius:10px;padding:.28rem .65rem;font-size:12pt;font-weight:900;cursor:pointer}
+.ex-font-btn.on{background:#4ADE80;color:#05070A}
+.ex-pill{font-size:12.5pt;font-weight:900;color:#FFD60A;background:#05070A;padding:.28rem .75rem;border:2px solid #FFD60A;border-radius:10px}
+
+.ex-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:10030;padding:1.5rem 2rem;overflow-y:auto}
+.ex-modal.open{display:block}
+.ex-modal-box{background:#0D1117;border:4px solid #FFD60A;border-radius:22px;padding:1.5rem}
+.ex-toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin-top:1rem}
+.ex-toc-btn{background:#131B26;color:#FFFFFF;border:3px solid #38BDF8;border-radius:14px;padding:.75rem 1rem;font-size:14pt;font-weight:800;text-align:start;cursor:pointer}
+
+/* إخفاء عناصر شريط الهاتف في الحاسوب */
+.mobile-slide-dock,#exMobileClose{display:none}
+
+/* وضع العرض التقديمي على الهاتف: شريحة 16:9 متمركزة بدقة + شريط تحكم في الأسفل دون أي انزياح */
+@media (max-width:768px), (max-height:520px) and (max-width:950px){
+  #exViewer{
+    --ex-font:21pt;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0px,rgba(255,255,255,.018) 1px,transparent 1px,transparent 4px),radial-gradient(circle at center,#272d34 0%,#14171b 100%) !important;
+    display:none;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    padding:calc(52px + env(safe-area-inset-top,0px)) 8px calc(84px + env(safe-area-inset-bottom,0px)) !important;
+  }
+  #exViewer.on{display:flex !important}
+  #bottom-bar{display:none !important}
+  #exViewport{
+    direction:ltr !important;
+    position:relative !important;
+    overflow:hidden !important;
+    margin:auto !important;
+    border-radius:10px;
+    border:1.5px solid rgba(255,255,255,.25);
+    box-shadow:0 20px 55px rgba(0,0,0,.78);
+    background:#05070A;
+    flex:none !important;
+  }
+  #exViewport .ex-slide{
+    position:absolute !important;
+    top:0 !important;
+    left:0 !important;
+    width:1280px !important;
+    height:720px !important;
+    min-height:720px !important;
+    max-height:720px !important;
+    padding:32px 46px !important;
+    overflow:hidden !important;
+    transform-origin:top left !important;
+  }
+  #exViewport .ex-grid-3,#exViewport .ex-cover-meta{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  #exViewport .ex-grid-table-chart{grid-template-columns:minmax(0,1.25fr) minmax(0,0.95fr) !important}
+  #exViewport .ex-canvas-wrap{height:310px !important}
+  #exViewport svg.ex-svg{height:450px !important}
+  #exMobileClose{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:fixed;
+    top:calc(10px + env(safe-area-inset-top,0px));
+    right:14px;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.25);
+    background:rgba(32,38,46,.88);
+    color:#f1f5f9;
+    font-size:16px;
+    font-weight:900;
+    z-index:10010;
+    backdrop-filter:blur(10px);
+    cursor:pointer;
+  }
+  .mobile-slide-dock{
+    display:flex;
+    direction:ltr;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    position:fixed;
+    bottom:calc(14px + env(safe-area-inset-bottom,0px));
+    left:0;
+    right:0;
+    width:fit-content;
+    max-width:calc(100% - 24px);
+    margin-inline:auto;
+    padding:7px 14px;
+    border-radius:999px;
+    background:linear-gradient(180deg,rgba(82,90,100,.92),rgba(44,50,58,.96));
+    border:1px solid rgba(255,255,255,.28);
+    box-shadow:0 12px 32px rgba(0,0,0,.65),inset 0 1px 1px rgba(255,255,255,.28);
+    backdrop-filter:blur(14px);
+    z-index:10010;
+  }
+  .dock-circle-btn{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.4);
+    background:radial-gradient(circle at 30% 30%,#ffffff,#cbd5e1);
+    color:#1e293b;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 3px 9px rgba(0,0,0,.38);
+    transition:transform .14s ease;
+    padding:0;
+    flex:none;
+  }
+  .dock-circle-btn:active{transform:scale(.91)}
+  .dock-circle-btn:disabled{opacity:.45;cursor:default}
+  .dock-counter-pill{
+    min-width:78px;
+    padding:7px 14px;
+    border-radius:999px;
+    background:rgba(18,22,27,.85);
+    border:1px solid rgba(255,255,255,.15);
+    color:#f8fafc;
+    font-weight:800;
+    font-size:14px;
+    text-align:center;
+    letter-spacing:.5px;
+    cursor:pointer;
+    user-select:none;
+    flex:none;
+  }
+  #diagram-tooltip{
+    bottom:calc(82px + env(safe-area-inset-bottom,0px));
+    padding:.7rem 1rem;
+  }
+  #diagram-tooltip p{font-size:13pt !important}
+}
+
+@keyframes tabin{from{opacity:0}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}100%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+@keyframes drift{to{transform:translate(6vmax,5vmax) scale(1.12)}}
+@keyframes ride{to{right:calc(100% - 26px)}}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body>*:not(.sheet):not(.ex-viewer){display:none!important}
+  .sheet{position:static;background:#fff}.sheet>div{position:static;background:#fff;padding:0;overflow:visible}.letter{margin:0;box-shadow:none;font-size:12.5pt}
+  .np,#bottom-bar,.mobile-slide-dock,#exMobileClose,#diagram-tooltip,.ex-modal,.ai-fab,.ai-drawer{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="aurora"><i></i><i></i></div>
+<header>
+  <div class="logo">ر</div>
+  <div class="grow">
+    <h1 id="hdr-title">رفيق الطالب SBA</h1>
+    <small id="hdr-sub">جامعة جيلالي ليابس - سيدي بلعباس</small>
+  </div>
+  <select id="langSel" class="hdr-sel" aria-label="Language">
+    <option value="ar">AR</option>
+    <option value="fr">FR</option>
+    <option value="en">EN</option>
+  </select>
+  <select id="roleSel" class="hdr-sel" aria-label="Role">
+    <option value="student">طالب</option>
+    <option value="professor">أستاذ</option>
+    <option value="company">مؤسسة</option>
+    <option value="committee">لجنة 1275</option>
+  </select>
+  <button class="ic" id="themeBtn" aria-label="تبديل المظهر"></button>
+</header>
+
+<main>
+<!-- 1. الرئيسية -->
+<section class="tab on" id="t-home">
+  <div class="hero">
+    <span class="tag d" id="hero-badge">مشروع مؤسسة ناشئة - القرار الوزاري 1275</span>
+    <h2 style="margin-top:10px" id="hero-h2">من أول تسجيل إلى التخرج، كل ما يحتاجه طالب سيدي بلعباس في تطبيق واحد</h2>
+    <p id="hero-p">التقييم التكيفي للكفاءات بشهادة موثقة، صانع العروض «مُعرِض»، بنك الدروس ومولد QCM، حاسبة LMD والمنحة، سوق المذكرات (80/20)، كراء الشقق والسيارات، والتنقل التشاركي.</p>
+    <div class="row">
+      <button class="btn" data-go="t-int">🎯 اختبر كفاءتك واطلب تربصاً</button>
+      <button class="btn g" data-go="t-exp">📽️ صمم عرض بحثك (مُعرِض)</button>
+    </div>
+    <div class="route"><div class="trk"><i class="tram">🚊</i></div><div class="sts"><span>الحديقة العامة</span><span>الدائرة</span><span>سيدي الجيلالي</span><span>الوئام</span></div></div>
+    <div class="stats">
+      <div><b data-n="28">0</b><span>مرفق جامعي</span></div>
+      <div><b data-n="4">0</b><span>محاور كفاءة</span></div>
+      <div><b data-n="80">0</b><span>% حصة المؤلف</span></div>
+    </div>
+  </div>
+  <div class="grid4">
+    <button class="q" data-go="t-int"><i>🎯</i><b>التربصات والكفاءات</b><span>اختبار تكيفي، مخطط راداري، طلب A4 موثق</span></button>
+    <button class="q" data-go="t-exp"><i>📽️</i><b>مُعرِض (Exposé Pro)</b><span>خانات أفقية وعمودية، رسومات، عرض AAA</span></button>
+    <button class="q" data-go="t-acad"><i>📚</i><b>الأكاديميا والبحث</b><span>حاسبة LMD، بنك الدروس، QCM، مراجع APA</span></button>
+    <button class="q" data-go="t-mkt"><i>🛒</i><b>السوق الجامعي 80/20</b><span>ملخصات ومذكرات محمية بختم ONDA</span></button>
+    <button class="q" data-go="t-road"><i>🎓</i><b>المنحة والإيواء</b><span>5 خطوات وحاسبة الأهلية التلقائية</span></button>
+    <button class="q" data-go="t-loc"><i>🏠</i><b>المرافق، الكراء والتنقل</b><span>28 مرفق، كراء شقق وسيارات، Carpooling</span></button>
+    <button class="q" data-go="t-pit" style="grid-column:span 2"><i>🚀</i><b>ملف القرار الوزاري 1275</b><span>نموذج العمل BMC، المؤشرات والتحليلات للحاضنة</span></button>
+  </div>
+</section>
+
+<!-- 2. التربصات + التقييم التكيفي للكفاءات (v3.2 Adaptive Engine) -->
+<section class="tab" id="t-int">
+  <h2>التقييم التكيفي للكفاءات وفضاء التربصات</h2>
+  <p class="sub">اجتز اختبار الكفاءات التكيفي للحصول على شهادة تقييم موثقة تُدمج تلقائياً في طلب التربص الرسمي</p>
+
+  <div class="card" style="border-color:rgba(52,211,153,.45)">
+    <div class="sec-head">
+      <b>🎯 محرك التقييم التكيفي للكفاءات (Adaptive Engine v3.2)</b>
+      <span class="tag d" id="comp-badge-tag">لم يتم التقييم بعد</span>
+    </div>
+    <p style="font-size:12px;color:var(--mut);margin-bottom:10px">
+      يتكيف النظام تلقائياً مع إجاباتك: الإجابة الصحيحة ترفع مستوى الصعوبة (L1 ⬅ L2 ⬅ L3) وتمنحك نقاطاً أعلى.
+    </p>
+    <div class="two">
+      <div>
+        <label>اختر مسارك التخصصي</label>
+        <select id="comp-track" onchange="resetAdaptiveTest()">
+          <option value="grh">إدارة الموارد البشرية والتسيير (GRH / Finance)</option>
+          <option value="cs">الإعلام الآلي والأنظمة (Informatique)</option>
+          <option value="st">التكنولوجيا والهندسة (ST / Génie)</option>
+        </select>
+      </div>
+      <div>
+        <label>المعدل الأكاديمي LMD (يمثل 10%)</label>
+        <input type="number" id="comp-gpa" step="0.01" min="0" max="20" value="13.50" oninput="refreshCompSummary()">
+      </div>
+    </div>
+
+    <div id="adaptive-stage" style="margin-top:12px"></div>
+
+    <div id="comp-result-box" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)">
+      <div class="two" style="align-items:center">
+        <div>
+          <span class="tag b" id="comp-cert-id">UDL-1275-00</span>
+          <h3 style="font-size:18px;margin:6px 0;color:var(--green)" id="comp-total-txt">النتيجة: 0%</h3>
+          <p style="font-size:12px;color:var(--mut)" id="comp-breakdown-txt"></p>
+          <div id="comp-gap-box" style="margin-top:8px;font-size:11.5px"></div>
+        </div>
+        <div style="height:230px;background:rgba(10,15,29,.6);border-radius:14px;padding:8px">
+          <canvas id="radarChart"></canvas>
+        </div>
+      </div>
+      <button class="btn o sm" style="width:100%;margin-top:10px" onclick="resetAdaptiveTest()">🔄 إعادة الاختبار التكيفي لتحسين النتيجة</button>
+    </div>
+  </div>
+
+  <!-- عروض التربص -->
+  <div class="two"><select id="fl"><option value="">كل المستويات</option><option>ليسانس</option><option>ماستر</option></select><select id="fs"><option value="">كل التخصصات</option></select></div>
+  <div id="apps"></div>
+  <div id="offers" style="margin-top:12px"></div>
+</section>
+
+<!-- 3. الأكاديميا: LMD + بنك الدروس + مولد QCM + حقيبة الباحث -->
+<section class="tab" id="t-acad">
+  <h2>الأكاديميا، بنك الدروس وحقيبة الباحث</h2>
+  <p class="sub">حاسبة LMD، مكتبة الدروس، تلخيص المحاضرات وتوليد QCM بالذكاء الاصطناعي، ومولد المراجع</p>
+
+  <div class="seg" id="acad-seg">
+    <button class="on" onclick="switchAcad('lmd',this)">🧮 حاسبة LMD</button>
+    <button onclick="switchAcad('bank',this)">📂 بنك الجامعة</button>
+    <button onclick="switchAcad('qcm',this)">🤖 مولد QCM</button>
+    <button onclick="switchAcad('res',this)">🎓 حقيبة الباحث</button>
+  </div>
+
+  <div id="acad-lmd" class="card">
+    <div class="sec-head"><b>🧮 حاسبة المعدل الفصلي LMD (60% امتحان + 40% مراقبة)</b><span class="tag d" id="lmd-avg-tag">المعدل: 0.00</span></div>
+    <table class="lmd-tbl">
+      <thead><tr><th>المقياس</th><th style="width:65px">المعامل</th><th style="width:75px">TD/TP</th><th style="width:75px">الامتحان</th><th style="width:65px">المعدل</th></tr></thead>
+      <tbody id="lmd-body"></tbody>
+    </table>
+    <div class="row" style="margin-top:8px">
+      <button class="btn o sm" onclick="addLmdRow()">+ إضافة مقياس</button>
+      <button class="btn g sm" onclick="calcLmd()">حساب المعدل وربطه بالكفاءات</button>
+    </div>
+  </div>
+
+  <div id="acad-bank" class="card" style="display:none">
+    <div class="sec-head"><b>📂 بنك الدروس والامتحانات (UDL SBA)</b><span class="tag b">Cours · TD · Exams</span></div>
+    <div class="two" style="margin-bottom:8px">
+      <input id="bank-title" placeholder="عنوان الدرس أو الامتحان (مثال: محاضرات التسيير الاستراتيجي)">
+      <select id="bank-type"><option>Cours (محاضرات)</option><option>TD / TP (أعمال موجهة)</option><option>Examens (امتحانات سابقة)</option></select>
+    </div>
+    <button class="btn sm" style="width:100%;margin-bottom:10px" onclick="addBankItem()">+ نشر مورد مجاني في بنك الجامعة</button>
+    <div id="bank-list"></div>
+  </div>
+
+  <div id="acad-qcm" class="card" style="display:none">
+    <div class="sec-head"><b>🤖 تلخيص المحاضرات وتوليد QCM تفاعلي</b><span class="tag" id="qcm-mode-tag">وضع محلي / AI</span></div>
+    <label>الصق نص المحاضرة أو الدرس هنا:</label>
+    <textarea id="qcm-input" placeholder="الصق فقرة من درس القانون الإداري أو الاقتصاد أو الإعلام الآلي لتوليد ملخص وأسئلة اختبارية..."></textarea>
+    <button class="btn g" style="width:100%;margin-top:8px" onclick="generateQcm()">⚡ توليد الملخص وأسئلة QCM</button>
+    <div id="qcm-output" style="margin-top:12px"></div>
+  </div>
+
+  <div id="acad-res" class="card" style="display:none">
+    <b>🎓 مولد المراجع الأكاديمية المنسقة (APA 7 / Harvard)</b>
+    <div class="two">
+      <div><label>اسم ولقب المؤلف</label><input id="ref-auth" placeholder="بن نوار، إبراهيم"></div>
+      <div><label>سنة النشر</label><input id="ref-year" placeholder="2026"></div>
+    </div>
+    <label>عنوان الكتاب أو المقال العلمي</label>
+    <input id="ref-book" placeholder="التحول الرقمي وإدارة الكفاءات في المؤسسة الجزائرية">
+    <div class="two">
+      <div><label>دار النشر / المجلة</label><input id="ref-pub" placeholder="مجلة العلوم الاقتصادية - SBA"></div>
+      <div><label>النمط الأكاديمي</label><select id="ref-style"><option value="apa">APA 7th Edition</option><option value="harvard">Harvard Style</option></select></div>
+    </div>
+    <button class="btn sm" style="margin-top:8px" onclick="buildCitation()">توليد المرجع</button>
+    <div id="ref-out" class="app" style="display:none;margin-top:8px"></div>
+
+    <hr style="border:0;border-top:1px solid var(--bd);margin:14px 0">
+    <b>📊 خدمات التحليل الإحصائي والدعم البيداغوجي (Peer Tutoring)</b>
+    <div class="app"><b>تحليل استبيانات المذكرات (SPSS / R / Excel):</b> إشراف طلبة ماستر ودكتوراه متفوقين في الإحصاء التطبيقي. <span class="tag d">متاح</span></div>
+    <div class="app"><b>حصص دعم في الإعلام الآلي والمحاسبة:</b> مجموعات مصغرة عبر الإنترنت أو في المكتبة المركزية. <span class="tag b">مجاني / رمزي</span></div>
+  </div>
+</section>
+
+<!-- 4. الماركت بلايس الجامعي 80/20 + ONDA Watermark -->
+<section class="tab" id="t-mkt">
+  <h2>السوق الجامعي للملخصات والمذكرات (80/20)</h2>
+  <p class="sub">حماية الملكية الفكرية (ONDA Watermark) وتقسيم العوائد: 80% للمؤلف/المترجم و20% للمنصة</p>
+
+  <div class="card" style="border-color:rgba(245,185,66,.45)">
+    <div class="row" style="justify-content:space-between">
+      <div><b>💳 محفظة الطالب والمؤلف</b><small style="display:block;color:var(--mut)">الدفع عبر البطاقة الذهبية / CIB (Chargily Pay)</small></div>
+      <span class="tag s" id="wallet-bal">الرصيد: 2,500 دج</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary style="cursor:pointer;font-weight:700;color:#a5b4fc">+ نشر ملخص أو ترجمة جديدة للبيع (حصتك 80%)</summary>
+      <div style="margin-top:8px">
+        <label>عنوان الملخص أو المذكرة</label><input id="mkt-title" placeholder="ملخص شامل لمقياس القانون التجاري المعمق">
+        <div class="two">
+          <div><label>التخصص</label><input id="mkt-spec" placeholder="حقوق / تسيير"></div>
+          <div><label>السعر (دج)</label><input type="number" id="mkt-price" value="400"></div>
+        </div>
+        <button class="btn g sm" style="margin-top:8px;width:100%" onclick="publishMktItem()">نشر مع تفعيل ختم الحماية ONDA</button>
+      </div>
+    </details>
+  </div>
+
+  <div id="mkt-list"></div>
+  <div id="mkt-txs"></div>
+</section>
+
+<!-- 5. وحدة مُعرِض المهيكل -->
+<section class="tab" id="t-exp">
+  <h2>وحدة «مُعرِض» (Exposé Builder Pro)</h2>
+  <p class="sub">خانات أفقية وعمودية للجداول والرسومات، محاكاة حية لكل شريحة، وشات مساعد ذكي</p>
+
+  <div class="card" style="padding:13px 16px">
+    <details id="ai-box" open>
+      <summary style="cursor:pointer;font-weight:700;font-size:13px;color:#a5b4fc;list-style:none;display:flex;justify-content:space-between;align-items:center">
+        <span>🔑 مفتاح Gemini API الخاص بك (اختياري - يعمل بدونه محلياً)</span>
+        <span class="tag" id="ai-status">وضع محلي</span>
+      </summary>
+      <div style="margin-top:9px">
+        <div class="row" style="justify-content:space-between;margin-bottom:5px">
+          <small style="color:var(--mut)">أدخل مفتاحك المجاني لتفعيل الذكاء الاصطناعي في التلخيص والمرشد الذكي (يُحفظ في متصفحك فقط):</small>
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="font-size:11.5px;color:#38BDF8;font-weight:700;text-decoration:none">احصل على مفتاح مجاني ↗</a>
+        </div>
+        <div class="row">
+          <input type="password" id="ex-apikey" placeholder="أدخل مفتاح AIzaSy... الخاص بك هنا (اتركه فارغاً للعمل بدون إنترنت)" style="flex:1">
+          <button class="btn g sm" id="ex-savekey">حفظ المفتاح</button>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" style="border-color:rgba(56,189,248,.45)">
+    <div class="sec-head">
+      <b>💬 مساعد «مُعرِض» التفاعلي</b>
+      <span class="tag b" id="total-slides-badge">إجمالي الشرائح: 5</span>
+    </div>
+    <div class="chat-box">
+      <div class="chat-msgs" id="chat-msgs">
+        <div class="c-msg bot">أهلاً بك! استورد ملفك وسألخصه لك في 20–25 شريحة، أو اطلب مني هنا إضافة جدول بخانات أفقية وعمودية، رسم بياني، مخطط تفاعلي، أو محور جديد.</div>
+      </div>
+      <div class="chat-chips">
+        <button onclick="sendChatCmd('أضف جدول')">+ جدول (صفوف وأعمدة)</button>
+        <button onclick="sendChatCmd('أضف رسم بياني')">+ رسم بياني</button>
+        <button onclick="sendChatCmd('أضف جدول ورسم بياني')">+ جدول + رسم بياني</button>
+        <button onclick="sendChatCmd('أضف مخطط تفاعلي')">+ مخطط تفاعلي</button>
+        <button onclick="sendChatCmd('أضف محور جديد')">+ محور جديد</button>
+      </div>
+      <div class="row">
+        <input id="chat-in" placeholder="اكتب طلبك هنا (مثال: أضف رسم بياني دائري، أو أضف جدول مقارنة)..." style="flex:1" onkeydown="if(event.key==='Enter')sendChatCmd()">
+        <button class="btn sm" onclick="sendChatCmd()">إرسال</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:rgba(118,136,248,.4)">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <b>⚡ استيراد وتلخيص ملف البحث (20 – 25 شريحة)</b>
+      <button class="btn sm" id="ex-demo">📊 تعبئة مثال شامل</button>
+    </div>
+    <div class="dropzone" onclick="$('#ex-file').click()">
+      <input type="file" id="ex-file" accept=".pdf,.docx,.txt,.md" style="display:none">
+      <b id="ex-fname">📄 اضغط لاستيراد ملف (PDF أو Word DOCX أو TXT)</b>
+      <small style="color:var(--mut);font-size:11px;display:block;margin-top:4px">يعمل بالذكاء الاصطناعي عند وضع المفتاح أو بالمحرك المحلي بدون إنترنت</small>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><b>1️⃣ الشريحة الأولى: الواجهة (الغلاف)</b><span class="tag b">شريحة 1</span></div>
+    <label>عنوان البحث (Exposé) *</label>
+    <input id="b-title" oninput="updateCoverSim()" placeholder="أدخل عنوان البحث أو المذكرة">
+    <div class="two">
+      <div><label>المقياس</label><input id="b-mod" oninput="updateCoverSim()" placeholder="اسم المقياس"></div>
+      <div><label>لغة العرض</label><select id="b-lang" onchange="updateCoverSim()"><option value="ar">العربية (RTL)</option><option value="fr">Français (LTR)</option><option value="en">English (LTR)</option></select></div>
+    </div>
+    <div class="two">
+      <div><label>الكلية / القسم</label><input id="b-fac" oninput="updateCoverSim()" placeholder="اسم الكلية أو القسم"></div>
+      <div><label>إشراف الأستاذ(ة)</label><input id="b-prof" oninput="updateCoverSim()" placeholder="د. لقب واسم الأستاذ"></div>
+    </div>
+    <label>إعداد الطلبة</label>
+    <input id="b-stu" oninput="updateCoverSim()" placeholder="اللقب والاسم 1، اللقب والاسم 2">
+    <div id="sim-cover"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><b>2️⃣ المقدمة (تُقسم تلقائياً حسب الفقرات)</b><span class="tag d" id="intro-cnt">1 شريحة</span></div>
+    <label>عنوان شريحة المقدمة</label>
+    <input id="b-intro-title" value="مقدمة وإشكالية البحث" oninput="renderBuilder()">
+    <div id="intro-list"></div>
+    <button class="btn o sm" style="margin-top:10px;width:100%" onclick="addIntroPara()">+ إضافة فقرة / شريحة ثانية للمقدمة</button>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><b>3️⃣ محاور ومباحث العرض (جداول أفقية/عمودية، رسومات، مخططات)</b><span class="tag s" id="axes-cnt">1 محور</span></div>
+    <div id="axes-list"></div>
+    <button class="btn sm" style="margin-top:8px;width:100%" onclick="addAxis()">+ إضافة محور / مبحث جديد</button>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><b>4️⃣ الخاتمة، النتائج والتوصيات</b><span class="tag b">شريحة الخاتمة</span></div>
+    <label>عنوان شريحة الخاتمة</label>
+    <input id="b-concl-title" value="الخاتمة، النتائج والتوصيات" oninput="updateConclSim()">
+    <label>النتائج المستخلصة (كل سطر يظهر كنقطة مستقلة)</label>
+    <textarea id="b-res" oninput="updateConclSim()" placeholder="النتيجة الأولى...&#10;النتيجة الثانية..."></textarea>
+    <label>التوصيات المقترحة (كل سطر يظهر كنقطة مستقلة)</label>
+    <textarea id="b-recs" oninput="updateConclSim()" placeholder="التوصية الأولى...&#10;التوصية الثانية..."></textarea>
+    <div id="sim-concl"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><b>5️⃣ قائمة المصادر والمراجع</b><span class="tag">الشريحة الأخيرة</span></div>
+    <textarea id="b-refs" oninput="updateRefsSim()" placeholder="1. اسم المؤلف، عنوان المرجع، السنة.&#10;2. ..."></textarea>
+    <div id="sim-refs"></div>
+  </div>
+
+  <div class="row" style="margin:16px 0">
+    <button class="btn g" id="ex-build-now" style="flex:2;padding:13px;font-size:14.5px">🎬 تشغيل العرض التقديمي بملء الشاشة</button>
+    <button class="btn o" id="ex-reset" style="flex:1;padding:13px">مسح الحقول</button>
+  </div>
+  <div id="ex-saved"></div>
+</section>
+
+<!-- 6. التسجيل والمنحة -->
+<section class="tab" id="t-road">
+  <h2>التسجيل والمنحة</h2><p class="sub">تقدّمك محفوظ على جهازك</p>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><b>خطوات الطالب الجديد</b><span class="tag" id="prog">0 / 5</span></div>
+    <div class="bar"><div id="progBar" style="width:0"></div></div>
+    <div id="steps"></div>
+  </div>
+  <div class="card">
+    <b>حاسبة أهلية المنحة والإقامة</b>
+    <label>الجنس</label>
+    <div class="seg" id="gender"><button data-g="m">ذكر (≥ 50 كم)</button><button data-g="f">أنثى (≥ 30 كم)</button></div>
+    <label>اختر بلديتك أو أدخل المسافة (كم)</label>
+    <div class="row" id="chips" style="margin-bottom:8px"></div>
+    <input type="number" id="dist" min="0" inputmode="numeric">
+    <label>الدخل السنوي الإجمالي للأبوين (دج)</label>
+    <input type="number" id="inc" min="0" inputmode="numeric">
+    <div class="res card" id="res" style="margin:14px 0 0;background:var(--card2)"></div>
+  </div>
+</section>
+
+<!-- 7. المرافق، كراء الشقق والسيارات، والتنقل التشاركي Carpooling -->
+<section class="tab" id="t-loc">
+  <h2>المرافق، الكراء والتنقل التشاركي</h2>
+  <p class="sub">28 مرفق جامعي، كراء الشقق المشتركة والسيارات للطلبة، ورحلات Carpooling</p>
+  <div class="seg">
+    <button class="on" onclick="switchLocMode('places',this)">🏛️ المرافق (28)</button>
+    <button onclick="switchLocMode('housing',this)">🏠 كراء الشقق</button>
+    <button onclick="switchLocMode('cars',this)">🚘 كراء السيارات</button>
+    <button onclick="switchLocMode('carpool',this)">🚗 Carpooling</button>
+  </div>
+
+  <!-- 7.1 دليل المرافق -->
+  <div id="loc-places-view">
+    <input type="search" id="q" placeholder="ابحث باسم الكلية أو الإقامة أو المحطة">
+    <div class="pills" id="pills"></div>
+    <div id="locs"></div>
+  </div>
+
+  <!-- 7.2 فرع كراء الشقق والغرف المشتركة للطلبة -->
+  <div id="loc-housing-view" style="display:none">
+    <div class="card" style="border-color:rgba(118,136,248,.4)">
+      <div class="sec-head">
+        <b>🏠 كراء الشقق والغرف المشتركة (Colocation SBA)</b>
+        <span class="tag d">موثق للطلبة</span>
+      </div>
+      <div class="two" style="margin-bottom:8px">
+        <select id="hs-zone" onchange="renderHousing()">
+          <option value="">كل الأحياء الجامعية</option>
+          <option>حي الوئام (قرب القطب الجامعي)</option>
+          <option>حي سيدي الجيلالي (قرب الطب)</option>
+          <option>وسط المدينة / الدائرة</option>
+          <option>طريق تلمسان / الحديقة العامة</option>
+        </select>
+        <select id="hs-gender" onchange="renderHousing()">
+          <option value="">الكل (ذكور / إناث)</option>
+          <option>إناث فقط</option>
+          <option>ذكور فقط</option>
+        </select>
+      </div>
+      <details>
+        <summary style="cursor:pointer;font-weight:700;color:#a5b4fc;font-size:12.5px">+ إضافة إعلان شقة أو البحث عن شريك سكن (Colocataire)</summary>
+        <div style="margin-top:8px">
+          <label>عنوان العرض</label><input id="hs-title" placeholder="مثال: غرفة في شقة F3 مجهزة بالكامل - حي الوئام">
+          <div class="two">
+            <div><label>الحي</label><select id="hs-new-zone"><option>حي الوئام (قرب القطب الجامعي)</option><option>حي سيدي الجيلالي (قرب الطب)</option><option>وسط المدينة / الدائرة</option><option>طريق تلمسان / الحديقة العامة</option></select></div>
+            <div><label>الفئة</label><select id="hs-new-gen"><option>إناث فقط</option><option>ذكور فقط</option></select></div>
+          </div>
+          <div class="two">
+            <div><label>الإيجار الشهري للفرد (دج)</label><input type="number" id="hs-price" value="8000"></div>
+            <div><label>الأماكن المتاحة</label><input type="number" id="hs-spots" value="2"></div>
+          </div>
+          <button class="btn g sm" style="width:100%;margin-top:8px" onclick="addHousingItem()">نشر عرض الكراء</button>
+        </div>
+      </details>
+    </div>
+    <div id="housing-list"></div>
+  </div>
+
+  <!-- 7.3 فرع كراء السيارات للطلبة والباحثين -->
+  <div id="loc-cars-view" style="display:none">
+    <div class="card" style="border-color:rgba(245,185,66,.4)">
+      <div class="sec-head">
+        <b>🚘 كراء السيارات (تخفيضات الطلبة والباحثين)</b>
+        <span class="tag s">بطاقة الطالب UDL</span>
+      </div>
+      <p style="font-size:12px;color:var(--mut);margin-bottom:8px">وكالات كراء سيارات معتمدة في سيدي بلعباس مع تعريفة مخفضة للطلبة المتربصين وفرق المشاريع 1275.</p>
+      <details>
+        <summary style="cursor:pointer;font-weight:700;color:#38BDF8;font-size:12.5px">+ إضافة عرض وكالة أو سيارة للكراء</summary>
+        <div style="margin-top:8px">
+          <label>نوع السيارة والموديل</label><input id="car-model" placeholder="مثال: Renault Clio 4 / Dacia Sandero">
+          <div class="two">
+            <div><label>اسم الوكالة / الحي</label><input id="car-agency" placeholder="وكالة سيدي الجيلالي - SBA"></div>
+            <div><label>السعر اليومي للطلبة (دج)</label><input type="number" id="car-price" value="4500"></div>
+          </div>
+          <button class="btn g sm" style="width:100%;margin-top:8px" onclick="addCarItem()">إضافة السيارة للقائمة</button>
+        </div>
+      </details>
+    </div>
+    <div id="cars-list"></div>
+  </div>
+
+  <!-- 7.4 التنقل التشاركي Carpooling -->
+  <div id="loc-carpool-view" style="display:none">
+    <div class="card" style="border-color:rgba(52,211,153,.4)">
+      <b>🚗 رحلات الطلبة الموثقة (Carpooling SBA)</b>
+      <p style="font-size:12px;color:var(--mut);margin:4px 0 10px">مشاركة التنقل اليومي بين بلديات الولاية والقطب الجامعي لتقليل التكاليف</p>
+      <div id="carpool-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ملف 1275 والتحليلات -->
+<section class="tab" id="t-pit">
+  <h2>ملف 1275 ولوحة مؤشرات الحاضنة</h2><p class="sub">نموذج العمل أمام لجنة الحاضنة الجامعية</p>
+  <div class="card pt"><h3>المشكلة</h3><p>تشتت المعلومات الإدارية والجغرافية للطالب، واعتماد التوظيف التقليدي على السير الذاتية الورقية دون تقييم موضوعي للكفاءات.</p></div>
+  <div class="card pt g"><h3>القيمة المقترحة</h3><p>منظومة جامعية متكاملة: تقييم كفاءات تكيفي بشهادة موثقة، صانع عروض أكاديمية «مُعرِض»، سوق للملخصات بنموذج 80/20، كراء الشقق والسيارات، ودليل شامل للمرافق.</p></div>
+  <div class="card pt w"><h3>مصادر الدخل</h3><p>مجاني للطلبة. عمولة 20% على المبيعات الأكاديمية، عمولة وساطة رمزية على عقود الكراء، واشتراكات B2B للمؤسسات الاقتصادية للوصول إلى قاعدة الطلبة الحاصلين على شهادات الكفاءة.</p></div>
+  <div class="card">
+    <b>📊 مؤشرات الأداء ونموذج الإيرادات (1275 Analytics)</b>
+    <div style="height:210px;margin-top:10px"><canvas id="bmcChart"></canvas></div>
+  </div>
+</section>
+</main>
+
+<!-- شريط التنقل السفلي -->
+<nav id="nav">
+  <button data-go="t-home" class="on"><i>🏠</i>الرئيسية</button>
+  <button data-go="t-int"><i>🎯</i>التربصات</button>
+  <button data-go="t-exp"><i>📽️</i>مُعرِض</button>
+  <button data-go="t-acad"><i>📚</i>الأكاديميا</button>
+  <button data-go="t-mkt"><i>🛒</i>السوق</button>
+  <button data-go="t-road"><i>🎓</i>المنحة</button>
+  <button data-go="t-loc"><i>🚊</i>المرافق</button>
+</nav>
+
+<!-- زر ونافذة المرشد الذكي العائم -->
+<button class="ai-fab" onclick="$('#aiDrawer').classList.toggle('on')" title="المرشد الجامعي الذكي">🤖</button>
+<div class="ai-drawer" id="aiDrawer">
+  <div style="padding:10px 12px;background:rgba(56,189,248,.16);border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center">
+    <b style="font-size:13px;color:#38BDF8">🤖 المرشد الجامعي الذكي SBA</b>
+    <button class="btn bad" onclick="$('#aiDrawer').classList.remove('on')">✕</button>
+  </div>
+  <div id="ai-msgs" style="padding:10px;height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;font-size:12px">
+    <div class="c-msg bot">مرحباً بك في جامعة جيلالي ليابس! اسألني عن المنحة، كراء الشقق والسيارات، الترامواي، القرار 1275، أو تقييم الكفاءات.</div>
+  </div>
+  <div style="padding:8px;border-top:1px solid var(--bd);display:flex;gap:6px">
+    <input id="ai-in" placeholder="اكتب سؤالك هنا..." style="flex:1;font-size:12px" onkeydown="if(event.key==='Enter')askAiGuide()">
+    <button class="btn sm" onclick="askAiGuide()">إرسال</button>
+  </div>
+</div>
+
+<!-- عارض الشرائح الاحترافي WCAG AAA (حاسوب + هاتف 16:9 بشريط سفلي في الأسفل دون تداخل) -->
+<div class="ex-viewer" id="exViewer" role="application">
+  <button id="exMobileClose" onclick="closeExViewer()" aria-label="إغلاق العرض">✕</button>
+  <div class="ex-viewport" id="exViewport"></div>
+
+  <!-- شريط التحكم السفلي العائم للهاتف -->
+  <div class="mobile-slide-dock" id="mobileSlideDock">
+    <button class="dock-circle-btn" id="mobPrevBtn" onclick="prevExSlide()" aria-label="السابق">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="dock-counter-pill" id="mobileSlideCounter" onclick="toggleExToc(true)" title="فهرس الشرائح">1 / 1</div>
+    <button class="dock-circle-btn" id="mobNextBtn" onclick="nextExSlide()" aria-label="التالي">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <button class="dock-circle-btn" onclick="toggleMobileFullscreen()" aria-label="ملء الشاشة">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+      </svg>
+    </button>
+  </div>
+
+  <aside id="diagram-tooltip" role="status">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #FFD60A;padding-bottom:6px;margin-bottom:6px">
+      <div><span class="ex-badge" id="tooltipStepBadge">عنصر 1</span> <span style="font-size:15pt;font-weight:900;color:#FFD60A;margin-inline-start:8px" id="tooltipTitle">العنوان</span></div>
+      <button class="ex-nav-btn red" onclick="clearDiagramSelection()">✕</button>
+    </div>
+    <p style="font-size:14pt;color:#fff" id="tooltipDesc">الشرح</p>
+  </aside>
+
+  <!-- شريط التحكم السفلي للحاسوب: مدمج في أسفل العارض دائماً -->
+  <nav id="bottom-bar">
+    <div class="nav-group">
+      <button class="ex-nav-btn" id="exPrev">◄ السابقة</button>
+      <button class="ex-nav-btn cyan" onclick="toggleExToc(true)">☰ الفهرس</button>
+      <div class="ex-pill" id="exCounter">شريحة 1 من 1</div>
+      <button class="ex-nav-btn" id="exNext">التالية ►</button>
+    </div>
+    <div class="nav-group">
+      <button class="ex-font-btn" id="fBtn18" onclick="setExFont(18)">18pt</button>
+      <button class="ex-font-btn on" id="fBtn20" onclick="setExFont(20)">20pt</button>
+      <button class="ex-font-btn" id="fBtn24" onclick="setExFont(24)">24pt</button>
+    </div>
+    <div class="nav-group">
+      <button class="ex-nav-btn white" onclick="toggleExFullscreen()">⛶ ملء الشاشة</button>
+      <button class="ex-nav-btn cyan" id="exExportHtml">⬇ HTML</button>
+      <button class="ex-nav-btn green" onclick="exportExPdf()">⬇ PDF</button>
+      <button class="ex-nav-btn red" id="exClose">✕ خروج</button>
+    </div>
+  </nav>
+</div>
+
+<div class="ex-modal" id="exTocModal">
+  <div class="ex-modal-box">
+    <div class="ex-header"><h2 class="ex-title">فهرس شرائح العرض التقديمي</h2><button class="ex-nav-btn red" onclick="toggleExToc(false)">✕ إغلاق</button></div>
+    <div class="ex-toc-grid" id="exTocGrid"></div>
+  </div>
+</div>
+
+<!-- ورقة طلب التربص الرسمي A4 -->
+<div class="sheet" id="sheet"><div>
+  <div class="row np" style="justify-content:space-between;align-items:center"><h2>طلب تربص ميداني موثق (A4)</h2><button class="ic" id="close" aria-label="إغلاق">✕</button></div>
+  <div class="np">
+    <div class="two"><div><label>اللقب</label><input id="f-ln" placeholder="أدخل اللقب"></div><div><label>الاسم</label><input id="f-fn" placeholder="أدخل الاسم"></div></div>
+    <label>الكلية</label><select id="f-fac"></select>
+    <div class="two"><div><label>القسم</label><input id="f-dep" placeholder="اسم القسم"></div><div><label>التخصص والمستوى</label><input id="f-spec" placeholder="التخصص والمستوى الدراسي"></div></div>
+    <div class="two"><div><label>رقم التسجيل الجامعي</label><input id="f-id" inputmode="numeric" placeholder="أدخل رقم التسجيل"></div><div><label>الأستاذ المؤطر</label><input id="f-sup" placeholder="لقب واسم الأستاذ"></div></div>
+    <label>فترة التربص</label><input id="f-per" placeholder="تاريخ بداية ونهاية التربص">
+    <label>عنوان مذكرة التخرج</label><input id="f-th" placeholder="أدخل عنوان مذكرة التخرج">
+  </div>
+  <div class="letter" id="letter"></div>
+  <div class="row np"><button class="btn" id="send" style="flex:1">إرسال الطلب إلكترونياً</button><button class="btn g" id="print" style="flex:1">تصدير / طباعة PDF</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={
+  theme:'dark',lang:'ar',role:'student',
+  steps:[true,false,false,false,false],g:'m',dist:34,inc:480000,
+  apps:[],exposes:[],geminiKey:'',
+  comp:{done:false,score:0,tech:0,sjt:0,dig:0,acad:67,certId:''},
+  wallet:2500,txs:[],
+  mktItems:[
+    {id:1,title:'ملخص شامل: تسيير الموارد البشرية الاستراتيجي (M1)',spec:'إدارة الموارد البشرية',price:400,author:'طالب متفوق - UDL'},
+    {id:2,title:'ترجمة كتاب: التحول الرقمي في المؤسسات (AR/FR)',spec:'علوم التسيير',price:600,author:'مترجم معتمد - UDL'}
+  ],
+  bankItems:[
+    {title:'محاضرات السلوك التنظيمي - السداسي الأول',type:'Cours (محاضرات)',date:'2026'},
+    {title:'سلسلة تمارين محلولة في المحاسبة التحليلية',type:'TD / TP (أعمال موجهة)',date:'2026'},
+    {title:'مواضيع امتحانات سابقة مع التصحيح النموذجي - قانون العمل',type:'Examens (امتحانات سابقة)',date:'2025'}
+  ],
+  lmd:[
+    {name:'تسيير الموارد البشرية',coef:3,td:14.5,ex:13.0},
+    {name:'السلوك التنظيمي',coef:2,td:15.0,ex:14.0},
+    {name:'منهجية البحث العلمي',coef:2,td:16.0,ex:15.5},
+    {name:'اللغة الإنجليزية التقنية',coef:1,td:14.0,ex:13.5}
+  ],
+  housing:[
+    {id:101,title:'شقة F3 مجهزة بالواي فاي والتدفئة المركزية',zone:'حي الوئام (قرب القطب الجامعي)',gender:'إناث فقط',price:8500,spots:2,tram:'محطة حي الوئام (3 دقائق مشياً)'},
+    {id:102,title:'غرفة مشتركة في شقة F4 هادئة للمراجعة',zone:'حي سيدي الجيلالي (قرب الطب)',gender:'ذكور فقط',price:7500,spots:1,tram:'محطة سيدي الجيلالي (دقيقتان)'},
+    {id:103,title:'ستوديو مستقل مفروش بالكامل (2 طلبة)',zone:'وسط المدينة / الدائرة',gender:'ذكور فقط',price:11000,spots:2,tram:'محطة الدائرة - الجامعة المركزية'}
+  ],
+  cars:[
+    {id:201,model:'Renault Clio 4 (1.2 16V) - اقتصادية',agency:'وكالة المقطع لكراء السيارات - سيدي بلعباس',price:4500,discount:'تخفيض 15% ببطاقة الطالب',cond:'رخصة سياقة + بطاقة الطالب'},
+    {id:202,model:'Dacia Sandero Stepway 2024',agency:'وكالة الوئام Auto Rent - قرب القطب الجامعي',price:5200,discount:'تأمين شامل + بدون تسبيق مرتفع للطلبة',cond:'رخصة سياقة سارية'},
+    {id:203,model:'Seat Ibiza / Volkswagen Polo',agency:'وكالة الحديقة العامة Rent Car - وسط المدينة',price:5800,discount:'عقد أسبوعي مخفض لفرق التربصات',cond:'بطاقة طالب ماستر / باحث'}
+  ]
+};
+try{Object.assign(S,JSON.parse(localStorage.getItem('uni_sba_v2')||'{}'))}catch(e){}
+if(!Array.isArray(S.exposes))S.exposes=[];
+if(!Array.isArray(S.housing))S.housing=[];
+if(!Array.isArray(S.cars))S.cars=[];
+const save=()=>{try{localStorage.setItem('uni_sba_v2',JSON.stringify(S))}catch(e){}};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
+
+/* ==== تبديل المظهر، اللغة، والأدوار ==== */
+function theme(){document.documentElement.dataset.theme=S.theme;$('#themeBtn').textContent=S.theme=='dark'?'☀️':'🌙'}
+$('#themeBtn').onclick=()=>{S.theme=S.theme=='dark'?'light':'dark';theme();save()};
+
+const UI_STR={
+  ar:{dir:'rtl',title:'رفيق الطالب SBA',sub:'جامعة جيلالي ليابس - سيدي بلعباس',badge:'مشروع مؤسسة ناشئة - القرار الوزاري 1275',h2:'من أول تسجيل إلى التخرج، كل ما يحتاجه طالب سيدي بلعباس في تطبيق واحد'},
+  fr:{dir:'ltr',title:'UniGuide SBA',sub:'Université Djillali Liabès - Sidi Bel Abbès',badge:'Projet Startup - Arrêté Ministériel 1275',h2:'De la première inscription au diplôme, tout pour l’étudiant de Sidi Bel Abbès'},
+  en:{dir:'ltr',title:'UniGuide SBA',sub:'Djillali Liabes University - Sidi Bel Abbès',badge:'Startup Project - Ministerial Decree 1275',h2:'From enrollment to graduation, everything SBA students need in one app'}
+};
+function applyLang(){
+  const d=UI_STR[S.lang]||UI_STR.ar;
+  document.documentElement.lang=S.lang;
+  document.documentElement.dir=d.dir;
+  $('#langSel').value=S.lang;
+  $('#hdr-title').textContent=d.title;
+  $('#hdr-sub').textContent=d.sub;
+  $('#hero-badge').textContent=d.badge;
+  $('#hero-h2').textContent=d.h2;
+  setTimeout(mark,50);
+}
+$('#langSel').onchange=e=>{S.lang=e.target.value;save();applyLang();toast('تم تغيير لغة الواجهة')};
+$('#roleSel').value=S.role;
+$('#roleSel').onchange=e=>{
+  S.role=e.target.value;save();
+  if(S.role==='committee')go('t-pit');
+  else if(S.role==='company')go('t-int');
+  else if(S.role==='professor')go('t-acad');
+  toast('تم التبديل إلى واجهة: '+e.target.options[e.target.selectedIndex].text);
+};
+
+function go(id){
+  $$('.tab').forEach(t=>t.classList.toggle('on',t.id==id));
+  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go==id));
+  scrollTo(0,0);mark();
+  if(id==='t-pit')renderBmcChart();
+  if(id==='t-int'&&S.comp.done)updateCompUI();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+
+/* ==== 1. البيانات الأساسية: 28 مرفق وعروض التربص ==== */
+const STEPS=[
+["التسجيل الأولي وتأكيد الرغبات على Progres","ترتيب الرغبات وتأكيد التوجيه نحو جامعة جيلالي ليابس.","بوابة Progres","https://progres.mesrs.dz/webetu/"],
+["دفع حقوق التسجيل ورفع الصورة الشمسية","تسديد حقوق التسجيل إلكترونياً ورفع صورة حديثة.","منصة التسجيل","https://progres.mesrs.dz/webetu/"],
+["إيداع ملف الإيواء الجامعي","للطلبة القاطنين خارج المدينة: 30 كم فأكثر للإناث و50 كم فأكثر للذكور.","منصة الخدمات الجامعية","https://progres.mesrs.dz/webonou/"],
+["طلب المنحة وبطاقة النقل","ملف المنحة (شهادة عدم الخضوع للضريبة للأبوين وصك بريدي) وتفعيل بطاقة النقل.","طلب المنحة والنقل","https://progres.mesrs.dz/webonou/"],
+["استلام بطاقة الطالب وشهادة التسجيل","التوجه إلى مصلحة التدريس بالكلية المعنية.","اعرف مكان كليتك","#loc"]];
+const COMM=[["بوخنيفيس",18],["لمطار",28],["سفيزف",34],["ابن باديس",42],["تلاغ",52]];
+
+const F="faculty",D="dorm",V="service",T="أقرب محطة ترامواي: ";
+const L=[
+[F,"كلية","كلية العلوم الاقتصادية، التجارية وعلوم التسيير","محيط الدائرة / طريق تلمسان",T+"محطة الدائرة","أقسام التسيير والاقتصاد والتجارة والمالية والمحاسبة.","كلية العلوم الاقتصادية والتجارية وعلوم التسيير سيدي بلعباس"],
+[F,"كلية","كلية التكنولوجيا (ST)","الجامعة المركزية - وسط المدينة",T+"محطة الدائرة","العلوم والتكنولوجيا، الهندسة المدنية والميكانيكية وهندسة الطرائق.","كلية التكنولوجيا جامعة جيلالي ليابس سيدي بلعباس"],
+[F,"كلية","كلية العلوم الدقيقة (الإعلام الآلي والرياضيات)","الجامعة المركزية - وسط المدينة",T+"محطة الدائرة","أقسام الإعلام الآلي والرياضيات والفيزياء والكيمياء.","كلية العلوم الدقيقة جامعة جيلالي ليابس سيدي بلعباس"],
+[F,"كلية","كلية الحقوق والعلوم السياسية","طريق تلمسان / محيط الحديقة العامة",T+"محطة الحديقة العامة / محطة الدائرة","أقسام الحقوق والعلوم السياسية.","كلية الحقوق والعلوم السياسية سيدي بلعباس"],
+[F,"كلية","كلية الطب","حي سيدي الجيلالي (قرب المستشفى الجامعي)",T+"محطة المستشفى الجامعي / سيدي الجيلالي","الطب والصيدلة وجراحة الأسنان بمحاذاة المستشفى الجامعي.","كلية الطب سيدي بلعباس"],
+[F,"كلية","كلية علوم الطبيعة والحياة","سيدي الجيلالي / طريق معسكر",T+"محطة سيدي الجيلالي","البيولوجيا والعلوم الفلاحية وعلوم البيئة والتغذية.","كلية علوم الطبيعة والحياة سيدي بلعباس"],
+[F,"كلية","كلية الهندسة الكهربائية","حي سيدي الجيلالي",T+"محطة سيدي الجيلالي","الإلكترونيك والإلكتروتقني والآلية.","كلية الهندسة الكهربائية سيدي بلعباس"],
+[F,"كلية","كلية الآداب والفنون","القطب الجامعي حي الوئام",T+"محطة حي الوئام / القطب الجامعي","اللغات الإنجليزية والفرنسية والإسبانية والأدب العربي والفنون.","كلية الآداب واللغات حي الوئام سيدي بلعباس"],
+[F,"كلية","كلية العلوم الإنسانية والاجتماعية","القطب الجامعي حي الوئام",T+"محطة حي الوئام / القطب الجامعي","علم الاجتماع وعلم النفس والتاريخ والفلسفة وعلوم الإعلام والاتصال.","كلية العلوم الإنسانية والاجتماعية سيدي بلعباس"],
+[D,"إقامة - ذكور","إقامة سيدي الجيلالي 1 (ذكور)","حي سيدي الجيلالي",T+"محطة سيدي الجيلالي","قريبة من كلية الطب وعلوم الطبيعة والهندسة الكهربائية.","الاقامة الجامعية سيدي الجيلالي 1 سيدي بلعباس"],
+[D,"إقامة - ذكور","إقامة سيدي الجيلالي 2 (ذكور)","حي سيدي الجيلالي",T+"محطة سيدي الجيلالي","تضم مطعماً ووحدة طبية ومرافق رياضية.","الاقامة الجامعية سيدي الجيلالي 2 سيدي بلعباس"],
+[D,"إقامة - ذكور","إقامة طريق تلمسان 2000 سرير (ذكور)","طريق تلمسان",T+"محطة الحديقة العامة / الدائرة","قريبة من كلية العلوم الاقتصادية وكلية الحقوق.","الاقامة الجامعية طريق تلمسان سيدي بلعباس"],
+[D,"إقامة - ذكور","إقامة 19 ماي 1956 (ذكور)","حي 19 ماي / وسط المدينة",T+"محطة 19 ماي 1956","موقع مركزي قريب من الجامعة المركزية.","الاقامة الجامعية 19 ماي 1956 سيدي بلعباس"],
+[D,"إقامة - ذكور","إقامة حي الوئام (ذكور)","حي الوئام / طريق وهران",T+"محطة حي الوئام","مخصصة لطلبة قطب الآداب والعلوم الإنسانية.","الاقامة الجامعية حي الوئام ذكور سيدي بلعباس"],
+[D,"إقامة - إناث","إقامة العربي بن مهيدي (إناث)","وسط المدينة / طريق معسكر",T+"محطة ساحة أول نوفمبر / سيدي الجيلالي","خط نقل جامعي مباشر نحو الكليات.","الاقامة الجامعية العربي بن مهيدي سيدي بلعباس"],
+[D,"إقامة - إناث","إقامة حسيبة بن بوعلي (إناث)","حي سيدي الجيلالي",T+"محطة سيدي الجيلالي","قريبة من كلية الطب والعلوم الدقيقة.","الاقامة الجامعية حسيبة بن بوعلي سيدي بلعباس"],
+[D,"إقامة - إناث","إقامة طريق تلمسان (إناث)","طريق تلمسان",T+"محطة الحديقة العامة / الدائرة","محاذية لكلية العلوم الاقتصادية وكلية الحقوق.","الاقامة الجامعية طريق تلمسان بنات سيدي بلعباس"],
+[D,"إقامة - إناث","إقامة حي الوئام (إناث)","حي الوئام / طريق وهران",T+"محطة حي الوئام","قريبة من كلية الآداب والعلوم الإنسانية.","الاقامة الجامعية حي الوئام بنات سيدي بلعباس"],
+[D,"إقامة - إناث","إقامة 1000 سرير (إناث)","القطب الجامعي / طريق وهران",T+"محطة القطب الجامعي","حديثة بمطعم وقاعة مطالعة ونقل جامعي.","الاقامة الجامعية 1000 سرير سيدي بلعباس"],
+[V,"إدارة","رئاسة الجامعة (Rectorat)","الجامعة المركزية - وسط المدينة",T+"محطة الدائرة","الإدارة العامة ونيابة البيداغوجيا ومصلحة المعادلات.","رئاسة جامعة جيلالي ليابس سيدي بلعباس"],
+[V,"مرفق علمي","المكتبة المركزية","الجامعة المركزية - وسط المدينة",T+"محطة الدائرة","المطالعة والإعارة ووثيقة التبرئة لطلبة التخرج.","المكتبة المركزية جامعة جيلالي ليابس سيدي بلعباس"],
+[V,"ريادة الأعمال","حاضنة الأعمال الجامعية (Incubator 1275)","جامعة جيلالي ليابس",T+"محطة الدائرة","مرافقة مشاريع الطلبة ضمن القرار 1275 (مؤسسة ناشئة / براءة اختراع).","حاضنة الاعمال جامعة جيلالي ليابس سيدي بلعباس"],
+[V,"ريادة الأعمال","مركز تطوير المقاولاتية (CDE)","جامعة جيلالي ليابس",T+"محطة الدائرة","تكوين حاملي الأفكار وربطهم بهيئات الدعم.","مركز تطوير المقاولاتية جامعة جيلالي ليابس سيدي بلعباس"],
+[V,"خدمات جامعية","مديرية الخدمات الجامعية (DOU)","وسط المدينة / سيدي الجيلالي",T+"محطة سيدي الجيلالي","ملفات المنحة والإيواء وبطاقات النقل الجامعي.","مديرية الخدمات الجامعية سيدي بلعباس"],
+[V,"إطعام","المطعم الجامعي المركزي","قرب الجامعة المركزية",T+"محطة الدائرة / ساحة أول نوفمبر","وجبات الغداء ببطاقة الطالب.","المطعم الجامعي المركزي سيدي بلعباس"],
+[V,"صحة","وحدة الطب الوقائي الجامعي","القطب الجامعي / سيدي الجيلالي",T+"محطة الدائرة / سيدي الجيلالي","الفحص الطبي الإلزامي للطلبة الجدد والرعاية الصحية.","الطب الوقائي الجامعي سيدي بلعباس"],
+[V,"نقل حضري","الوكالة التجارية لترامواي سيدي بلعباس (SETRAM)","محيط الحديقة العامة / ساحة أول نوفمبر","خط الترامواي: الحديقة العامة - الدائرة - سيدي الجيلالي - الوئام","استخراج وتجديد اشتراك الطالب المخفض.","ترامواي سيدي بلعباس سيترام"],
+[V,"نقل جامعي","محطة حافلات النقل الجامعي للبلديات (ONOU)","نقاط الانطلاق نحو بلديات الولاية","تعمل ببطاقة النقل الجامعي السنوية","خطوط تربط الكليات ببلديات لمطار وبوخنيفيس وتلاغ وسفيزف وابن باديس وتسالة.","النقل الجامعي سيدي بلعباس"]];
+const CATS=[["all","الكل"],[F,"الكليات"],[D,"الإقامات الجامعية"],[V,"المرافق والخدمات"]];
+const OFF=[
+[1,"المؤسسة الوطنية للصناعات الإلكترونية (ENIE)","المنطقة الصناعية","ماستر","التسيير والمالية","الموارد البشرية ومراقبة التسيير","شهران",4],
+[2,"سونلغاز - مديرية التوزيع","وسط المدينة","ماستر","التسيير والمالية","تحليل الأداء المالي وتسيير الأجور","شهر",3],
+[3,"اتصالات الجزائر - المديرية العملياتية","سيدي بلعباس","ليسانس","إعلام آلي وتكنولوجيا","صيانة الشبكات وتطوير الأنظمة المعلوماتية","شهر",5],
+[4,"بنك التنمية المحلية (BDL)","ساحة أول نوفمبر","ليسانس","التسيير والمالية","ملفات القروض والتجارة الخارجية","شهر",4],
+[5,"المديرية الولائية للتشغيل (DWE)","سيدي بلعباس","ماستر","حقوق وإدارة","المنازعات الإدارية وعقود العمل","شهران",2],
+[6,"الديوان الوطني للتطهير (ONA)","سيدي بلعباس","ماستر","إعلام آلي وتكنولوجيا","الصيانة الصناعية ومعالجة المياه","شهر",3]];
+const FAC=L.filter(x=>x[0]==F).map(x=>x[2]);
+
+/* ==== 2. محرك التقييم التكيفي للكفاءات (Adaptive Engine v3.2) ==== */
+const ADAPTIVE_BANK = {
+  grh: {
+    tech: [
+      { lvl: 1, q: '[تقني - مستوى 1] ما هي الوثيقة القانونية التي تثبت علاقة العمل بين المؤسسة والموظف؟', opts: ['عقد العمل (CDD / CDI)', 'شهادة الإقامة', 'وصل الدفع'], ans: 0 },
+      { lvl: 2, q: '[تقني - مستوى 2] عند حساب الأجر الصافي في الجزائر، ما هو الاقتطاع الذي يُخصم أولاً قبل حساب الضريبة IRG؟', opts: ['منحة المردودية', 'اشتراك الضمان الاجتماعي (CNAS 9%)', 'تعويضة النقل'], ans: 1 },
+      { lvl: 3, q: '[تقني - مستوى 3] في تسيير المسارات المهنية (GPEC)، ما المؤشر الأنسب لقياس فعالية برامج التكوين؟', opts: ['عدد ساعات الحضور فقط', 'معدل نقل الكفاءات وتحسن الأداء بعد التكوين (نموذج كيركباتريك)', 'تكلفة القاعة التدريبية'], ans: 1 }
+    ],
+    sjt: [
+      { lvl: 1, q: '[سلوكي SJT - مستوى 1] كُلفت بمهمة جماعية في التربص وتأخر زميلك في تسليم جزئه، كيف تتصرف؟', opts: ['أتواصل معه بهدوء لمعرفة العائق ومساعدته في الإنجاز', 'أشتكي منه فوراً للمدير العام', 'أترك العمل غير مكتمل'], ans: 0 },
+      { lvl: 2, q: '[سلوكي SJT - مستوى 2] اكتشفت خطأً حسابياً في كشف رواتب الشهر قبل اعتماده بساعة، ما الأولوية؟', opts: ['تجاهله حتى الشهر القادم', 'توثيق الخطأ وإبلاغ المشرف المباشر فوراً لتصحيحه قبل الصرف', 'تعديل الرقم سراً دون إعلام أحد'], ans: 1 },
+      { lvl: 3, q: '[سلوكي SJT - مستوى 3] نشب خلاف حاد بين رئيسي مصلحتين حول توزيع الموارد، كيف تدير الموقف مهنياً؟', opts: ['الانحياز للطرف الأقوى', 'تنظيم اجتماع وساطة مبني على المعطيات والأهداف المشتركة للمؤسسة', 'تأجيل المشروع كلياً'], ans: 1 }
+    ],
+    dig: [
+      { lvl: 1, q: '[رقمي - مستوى 1] أي دالة في Excel تُستخدم لحساب معدل مجموعة من القيم الرقمية؟', opts: ['=SUM()', '=AVERAGE()', '=COUNT()'], ans: 1 },
+      { lvl: 2, q: '[رقمي - مستوى 2] لربط جدول الموظفين بجدول الأجور دون تكرار البيانات، أي أداة نستخدم؟', opts: ['البحث العمودي VLOOKUP / XLOOKUP', 'تغيير لون الخلفية', 'دمج الخلايا'], ans: 0 },
+      { lvl: 3, q: '[رقمي - مستوى 3] ما الفائدة الأساسية من الجداول المحورية (Pivot Tables) في تقارير الموارد البشرية؟', opts: ['تلوين النصوص تلقائياً', 'تلخيص وتحليل آلاف السجلات واستخراج مؤشرات الأداء ديناميكياً', 'حماية الملف بكلمة مرور'], ans: 1 }
+    ]
+  },
+  cs: {
+    tech: [
+      { lvl: 1, q: '[تقني - مستوى 1] أي بنية معطيات تعمل بمبدأ (LIFO - الداخل أخيراً يخرج أولاً)؟', opts: ['المكدس (Stack)', 'الطابور (Queue)', 'المصفوفة (Array)'], ans: 0 },
+      { lvl: 2, q: '[تقني - مستوى 2] ما الفارق الجوهري بين REST API و GraphQL؟', opts: ['GraphQL يتيح للعميل تحديد الحقول المطلوبة بدقة لتفادي Over-fetching', 'REST لا يعمل عبر HTTP', 'لا يوجد فرق'], ans: 0 },
+      { lvl: 3, q: '[تقني - مستوى 3] عند تعرض قاعدة بيانات لضغط قراءة مرتفع جداً، ما الحل المعماري الأمثل؟', opts: ['حذف الفهارس (Indexes)', 'تطبيق التخزين المؤقت (Redis Caching) وتوزيع القراءة (Read Replicas)', 'إيقاف الخادم'], ans: 1 }
+    ],
+    sjt: [
+      { lvl: 1, q: '[سلوكي SJT - مستوى 1] واجهت ثغرة برمجية غير مفهومة أثناء التربص، ما الخطوة الأولى؟', opts: ['البحث في التوثيق الرسمي (Docs) وتجربة حلول معزولة قبل سؤال المؤطر', 'ترك الحاسوب والانصراف', 'حذف الكود بالكامل'], ans: 0 },
+      { lvl: 2, q: '[سلوكي SJT - مستوى 2] ظهر بطء حاد في النظام قبل ساعة من العرض التجريبي، كيف تتصرف؟', opts: ['إعادة تشغيل السيرفر عشوائياً', 'فحص السجلات (Logs) وتحديد الاختناق وتقديم حل مؤقت آمن مع إبلاغ الفريق', 'إخفاء المشكلة'], ans: 1 },
+      { lvl: 3, q: '[سلوكي SJT - مستوى 3] طلب العميل إضافة ميزة معقدة خارج نطاق العقد قبل التسليم بيومين، ماذا تقترح؟', opts: ['قبولها مجاناً وتأخير المشروع كله', 'تسليم النسخة المتفق عليها في موعدها وجدولة الميزة كإصدار ثانٍ (Sprint 2)', 'رفض الطلب بحدة'], ans: 1 }
+    ],
+    dig: [
+      { lvl: 1, q: '[رقمي - مستوى 1] أي أمر في Git يُستخدم لرفع التعديلات المحلية إلى المستودع البعيد؟', opts: ['git pull', 'git push', 'git status'], ans: 1 },
+      { lvl: 2, q: '[رقمي - مستوى 2] ما الغرض الأساسي من استخدام الحاويات (Docker) في نشر التطبيقات؟', opts: ['تصميم الواجهات الرسومية', 'توحيد بيئة التشغيل وضمان عمل التطبيق بنفس الكفاءة على أي خادم', 'ضغط الصور'], ans: 1 },
+      { lvl: 3, q: '[رقمي - مستوى 3] في خطوط CI/CD، متى يتم تشغيل الاختبارات الآلية (Automated Tests)؟', opts: ['بعد تسليم التطبيق للزبون بشهر', 'تلقائياً عند كل عملية دمج للكود (Pull Request / Merge) قبل النشر', 'مرة واحدة في السنة'], ans: 1 }
+    ]
+  },
+  st: {
+    tech: [
+      { lvl: 1, q: '[تقني - مستوى 1] ما هي وحدة قياس القدرة الكهربائية الفعالة في الأنظمة الصناعية؟', opts: ['الفولت (Volt)', 'الواط (Watt)', 'الأوم (Ohm)'], ans: 1 },
+      { lvl: 2, q: '[تقني - مستوى 2] ما الهدف الأساسي من الصيانة التنبؤية (Predictive Maintenance)؟', opts: ['التدخل بعد توقف خط الإنتاج', 'مراقبة الاهتزازات والحرارة للتدخل قبل حدوث العطل', 'تغيير القطع عشوائياً'], ans: 1 },
+      { lvl: 3, q: '[تقني - مستوى 3] لتحسين معامل الاستطاعة (Cos φ) في مصنع يضم محركات حثية كبيرة، ماذا نركب؟', opts: ['مقاومات تسخين', 'بطاريات مكثفات (Capacitor Banks)', 'محولات خافضة'], ans: 1 }
+    ],
+    sjt: [
+      { lvl: 1, q: '[سلوكي SJT - مستوى 1] دخلت ورشة الإنتاج لأول مرة كطالب متربص، ما هو أول إجراء تلتزم به؟', opts: ['ارتداء معدات الوقاية الفردية (EPI) وقراءة تعليمات السلامة', 'لمس الآلات لتجربتها فوراً', 'التجول بدون مرافقة'], ans: 0 },
+      { lvl: 2, q: '[سلوكي SJT - مستوى 2] لاحظت تسرباً بسيطاً للزيت تحت آلة ضغط هيدروليكي، كيف تتصرف؟', opts: ['تجاهله لأنه بسيط', 'تأمين المحيط وإبلاغ مسؤول الصيانة والسلامة (HSE) فوراً', 'مسحه بقطعة قماش دون إعلام أحد'], ans: 1 },
+      { lvl: 3, q: '[سلوكي SJT - مستوى 3] تعارضت قراءات جهاز القياس الجديد مع القيم المرجعية أثناء التجربة، ما الإجراء الهندسي الصحيح؟', opts: ['تعديل النتائج يدوياً لتطابق التوقعات', 'التحقق من معايرة الجهاز (Calibration) وإعادة التجربة بشروط مضبوطة', 'إلغاء التقرير'], ans: 1 }
+    ],
+    dig: [
+      { lvl: 1, q: '[رقمي - مستوى 1] أي برنامج يُستخدم على نطاق واسع للرسم الهندسي ثنائي وثلاثي الأبعاد (CAD)؟', opts: ['AutoCAD / SolidWorks', 'VLC Media Player', 'WinRAR'], ans: 0 },
+      { lvl: 2, q: '[رقمي - مستوى 2] في الأتمتة الصناعية، ما دور المتحكم المنطقي القابل للبرمجة (PLC)؟', opts: ['تصفح الإنترنت', 'قراءة إشارات الحساسات وتنفيذ أوامر التحكم في الآلات لحظياً', 'طباعة الفواتير'], ans: 1 },
+      { lvl: 3, q: '[رقمي - مستوى 3] ما فائدة أنظمة SCADA في المنشآت الصناعية الكبرى؟', opts: ['مراقبة العمليات الصناعية عن بعد وجمع البيانات في الوقت الفعلي', 'تصميم الشعارات', 'تحرير النصوص'], ans: 0 }
+    ]
+  }
+};
+
+let adaptState = { step: 0, domain: 'tech', level: 1, scores: { tech: 0, sjt: 0, dig: 0 }, history: [] };
+const DOMAINS_ORDER = ['tech', 'sjt', 'dig'];
+const DOMAIN_LABELS = { tech: 'المحور التقني (40%)', sjt: 'المحور السلوكي SJT (30%)', dig: 'المحور الرقمي (20%)' };
+
+function resetAdaptiveTest() {
+  adaptState = { step: 0, domain: 'tech', level: 1, scores: { tech: 0, sjt: 0, dig: 0 }, history: [] };
+  $('#comp-result-box').style.display = 'none';
+  renderAdaptiveStep();
+}
+
+function renderAdaptiveStep() {
+  const stage = $('#adaptive-stage');
+  if (!stage) return;
+  const tr = $('#comp-track').value;
+  const dom = DOMAINS_ORDER[adaptState.step];
+  const qObj = ADAPTIVE_BANK[tr][dom][adaptState.level - 1];
+
+  stage.innerHTML = `
+    <div class="para-item" style="border-color:rgba(118,136,248,.45)">
+      <div class="para-head">
+        <span class="tag b">${DOMAIN_LABELS[dom]} — سؤال ${adaptState.step + 1} من 3</span>
+        <span class="tag s">مستوى الصعوبة: L${adaptState.level} / 3</span>
+      </div>
+      <b style="font-size:13.5px;display:block;margin:8px 0 10px">${esc(qObj.q)}</b>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        ${qObj.opts.map((opt, idx) => `
+          <button class="btn o" style="justify-content:flex-start;text-align:start;padding:10px 12px" onclick="answerAdaptive(${idx})">
+            <b style="color:#38BDF8">${['أ', 'ب', 'ج'][idx]})</b> ${esc(opt)}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function answerAdaptive(chosenIdx) {
+  const tr = $('#comp-track').value;
+  const dom = DOMAINS_ORDER[adaptState.step];
+  const qObj = ADAPTIVE_BANK[tr][dom][adaptState.level - 1];
+  const isCorrect = (chosenIdx === qObj.ans);
+
+  const baseScore = adaptState.level === 1 ? 65 : adaptState.level === 2 ? 82 : 96;
+  adaptState.scores[dom] = isCorrect ? baseScore : Math.max(40, baseScore - 32);
+  adaptState.history.push({ dom, lvl: adaptState.level, ok: isCorrect });
+
+  if (isCorrect && adaptState.level < 3) adaptState.level++;
+  else if (!isCorrect && adaptState.level > 1) adaptState.level--;
+
+  adaptState.step++;
+  if (adaptState.step < DOMAINS_ORDER.length) {
+    renderAdaptiveStep();
+  } else {
+    finalizeAdaptiveTest();
+  }
+}
+
+function finalizeAdaptiveTest() {
+  const gpa = Math.min(20, Math.max(0, parseFloat($('#comp-gpa').value) || 13.5));
+  const acad = Math.round((gpa / 20) * 100);
+  const { tech, sjt, dig } = adaptState.scores;
+  const total = Math.round(tech * 0.40 + sjt * 0.30 + dig * 0.20 + acad * 0.10);
+  const certId = 'UDL-1275-' + total + '-' + Math.floor(100 + Math.random() * 899);
+
+  S.comp = { done: true, score: total, tech, sjt, dig, acad, certId };
+  save();
+
+  $('#adaptive-stage').innerHTML = `
+    <div class="app" style="border-color:var(--green);background:rgba(52,211,153,.08)">
+      <b style="color:var(--green)">✅ اكتمل التقييم التكيفي بنجاح!</b>
+      <small style="display:block;color:var(--mut)">مسار الصعوبة: ${adaptState.history.map(h => `L${h.lvl}(${h.ok ? '✓' : '✕'})`).join(' ⬅ ')}</small>
+    </div>
+  `;
+  updateCompUI();
+  toast('🎯 تم إصدار شهادة الكفاءة الموثقة ودمجها في طلبات التربص!');
+}
+
+function refreshCompSummary() {
+  if (!S.comp.done) return;
+  const gpa = Math.min(20, Math.max(0, parseFloat($('#comp-gpa').value) || 13.5));
+  S.comp.acad = Math.round((gpa / 20) * 100);
+  S.comp.score = Math.round(S.comp.tech * 0.40 + S.comp.sjt * 0.30 + S.comp.dig * 0.20 + S.comp.acad * 0.10);
+  save();
+  updateCompUI();
+}
+
+let radarChartInst = null;
+function updateCompUI() {
+  if (!S.comp.done) return;
+  $('#comp-badge-tag').textContent = `موثق: ${S.comp.score}% (${S.comp.certId})`;
+  $('#comp-result-box').style.display = 'block';
+  $('#comp-total-txt').textContent = `النتيجة الإجمالية للكفاءة: ${S.comp.score}%`;
+  $('#comp-breakdown-txt').textContent = `تقني (40%): ${S.comp.tech}% · سلوكي (30%): ${S.comp.sjt}% · رقمي (20%): ${S.comp.dig}% · أكاديمي (10%): ${S.comp.acad}%`;
+
+  const gaps = [];
+  if (S.comp.tech < 80) gaps.push('تعزيز الجانب التقني التطبيقي');
+  if (S.comp.sjt < 80) gaps.push('تطوير مهارات اتخاذ القرار في المواقف المهنية (SJT)');
+  if (S.comp.dig < 75) gaps.push('إتقان الأدوات الرقمية وتحليل البيانات');
+  $('#comp-gap-box').innerHTML = gaps.length
+    ? `<span style="color:var(--warn)">⚠️ نقاط التحسين الموصى بها:</span> ${gaps.join(' · ')}`
+    : `<span style="color:var(--green)">🌟 ملفك متوافق بالكامل مع متطلبات المؤسسات الاقتصادية!</span>`;
+
+  const cvs = $('#radarChart');
+  if (cvs && window.Chart) {
+    if (radarChartInst) radarChartInst.destroy();
+    radarChartInst = new Chart(cvs, {
+      type: 'radar',
+      data: {
+        labels: ['التقني (40%)', 'السلوكي (30%)', 'الرقمي (20%)', 'الأكاديمي (10%)'],
+        datasets: [
+          { label: 'كفاءة الطالب', data: [S.comp.tech, S.comp.sjt, S.comp.dig, S.comp.acad], backgroundColor: 'rgba(52,211,153,0.28)', borderColor: '#34d399', borderWidth: 2 },
+          { label: 'معيار المؤسسة', data: [80, 80, 75, 70], backgroundColor: 'rgba(118,136,248,0.15)', borderColor: '#7688f8', borderWidth: 1.5, borderDash: [4, 4] }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100, ticks: { display: false }, grid: { color: 'rgba(255,255,255,0.18)' }, pointLabels: { color: '#fff', font: { family: 'Cairo', size: 11 } } } }, plugins: { legend: { labels: { color: '#fff', font: { family: 'Cairo', size: 11 } } } } }
+    });
+  }
+}
+
+/* ==== 3. عروض التربص وورقة الطلب A4 ==== */
+$('#fs').innerHTML+=[...new Set(OFF.map(o=>o[4]))].map(s=>`<option>${s}</option>`).join('');
+function offers(){
+  const l=$('#fl').value,s=$('#fs').value;
+  const r=OFF.filter(o=>(!l||o[3]==l)&&(!s||o[4]==s));
+  $('#offers').innerHTML=r.length?r.map(o=>`<div class="card"><div class="row" style="justify-content:space-between"><span class="tag d">${o[3]}</span><small style="color:var(--mut)">${o[7]} مقاعد</small></div><h3 style="font-size:14.5px;margin:7px 0 2px">${o[5]}</h3><p style="color:var(--blue);font-weight:700;font-size:12.5px">${o[1]}</p><p class="sub" style="margin:2px 0 9px">📍 ${o[2]} · المدة: ${o[6]} · ${o[4]}</p><button class="btn g" style="width:100%" data-o="${o[0]}">طلب تربص موثق (A4)</button></div>`).join(''):'<div class="empty">لا توجد عروض بهذه المعايير.</div>';
+}
+$('#fl').onchange=$('#fs').onchange=offers;
+function apps(){
+  $('#apps').innerHTML=S.apps.length?`<div class="card" style="margin-top:10px;border-color:var(--green)"><b>طلباتي المرسلة</b>${S.apps.map(a=>`<div class="app"><b style="color:var(--blue)">${esc(a.co)}</b> <span class="no">⏳ قيد المراجعة</span><br>${esc(a.who)} · ${esc(a.date)}</div>`).join('')}</div>`:'';
+}
+let cur=null;
+const F_=['ln','fn','fac','dep','spec','id','sup','per','th'];
+$('#f-fac').innerHTML=FAC.map(f=>`<option>${f}</option>`).join('');
+const v=k=>$('#f-'+k).value.trim();
+
+function letter(){
+  if(!cur)return;
+  const nm=[v('ln'),v('fn')].filter(Boolean).join(' ')||'[اللقب والاسم]';
+  const badgeLine=S.comp.done
+    ?`<div style="background:#f0fdf4;border:1px solid #16a34a;padding:6px 10px;border-radius:6px;margin:8px 0;font-size:11.5px;color:#14532d"><b>✓ شهادة كفاءة موثقة (قرار 1275):</b> رمز التحقق <b>${S.comp.certId}</b> · درجة التوافق: <b>${S.comp.score}%</b> (تقني ${S.comp.tech}% | سلوكي ${S.comp.sjt}% | رقمي ${S.comp.dig}%)</div>`
+    :`<div style="background:#fefce8;border:1px solid #ca8a04;padding:5px 8px;border-radius:6px;margin:8px 0;font-size:11px;color:#713f12">ملاحظة: يمكنك اجتياز اختبار الكفاءات التكيفي أعلاه لإرفاق شهادة كفاءة موثقة في هذا الطلب.</div>`;
+
+  $('#letter').innerHTML=`<div class="c">الجمهورية الجزائرية الديمقراطية الشعبية<br>وزارة التعليم العالي والبحث العلمي<br>جامعة جيلالي ليابس - سيدي بلعباس<br>${esc(v('fac'))}</div>
+  <div style="display:flex;justify-content:space-between;font-size:11.5px"><span>سيدي بلعباس في: ${new Date().toLocaleDateString('ar-DZ')}</span><span>السنة الجامعية 2026 / 2027</span></div>
+  <p style="font-weight:700;margin-top:8px">إلى السيد(ة) مدير(ة): ${esc(cur[1])}<br>الموضوع: <u>طلب إجراء تربص ميداني</u></p>
+  <p>تحية طيبة وبعد،</p>
+  <p>أتشرف أنا الطالب(ة) <b>${esc(nm)}</b>، رقم التسجيل <b>${esc(v('id')||'[رقم التسجيل]')}</b>، المسجل(ة) بقسم <b>${esc(v('dep')||'[القسم]')}</b> تخصص <b>${esc(v('spec')||'[التخصص والمستوى]')}</b>، أن أتقدم إلى سيادتكم بطلب قبولي لإجراء تربص ميداني بمؤسستكم لمدة ${esc(cur[6])}${v('per')?` (${esc(v('per'))})`:''}.</p>
+  <p>ويندرج هذا التربص في إطار إعداد مذكرة التخرج الموسومة بـ: <b>«${esc(v('th')||'[عنوان المذكرة]')}»</b>${v('sup')?`، تحت إشراف الأستاذ(ة): ${esc(v('sup'))}`:''}.</p>
+  ${badgeLine}
+  <p>في انتظار ردكم الإيجابي، تقبلوا فائق التقدير والاحترام.</p>
+  <div class="sg">
+    <span>إمضاء الطالب(ة)</span>
+    <span style="font-size:10px;color:#475569;font-weight:600">${S.comp.certId||'UDL-SBA-1275'}</span>
+    <span>تأشيرة رئيس القسم</span>
+  </div>`;
+}
+$('#offers').onclick=e=>{const id=e.target.dataset.o;if(!id)return;cur=OFF.find(o=>o[0]==+id);$('#sheet').classList.add('on');letter()};
+F_.forEach(k=>$('#f-'+k).addEventListener('input',letter));$('#f-fac').onchange=letter;
+$('#close').onclick=()=>$('#sheet').classList.remove('on');
+$('#send').onclick=()=>{
+  if(!v('ln')||!v('fn')||!v('spec')){toast('أدخل اللقب والاسم والتخصص أولاً');return}
+  S.apps.unshift({co:cur[1],who:v('ln')+' '+v('fn'),date:new Date().toLocaleDateString('ar-DZ')});save();apps();
+  $('#sheet').classList.remove('on');toast('تم إرسال الطلب الموثق بنجاح!');
+};
+$('#print').onclick=()=>{
+  letter();
+  setTimeout(()=>{try{window.print()}catch(e){toast('افتح الصفحة في المتصفح للطباعة')}},120);
+};
+
+/* ==== 4. الأكاديميا (LMD + بنك الجامعة + مولد QCM + حقيبة الباحث) ==== */
+function switchAcad(sub,btn){
+  ['lmd','bank','qcm','res'].forEach(k=>$('#acad-'+k).style.display=(k===sub?'block':'none'));
+  $$('#acad-seg button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+function renderLmd(){
+  $('#lmd-body').innerHTML=S.lmd.map((m,i)=>{
+    const avg=(m.td*0.4 + m.ex*0.6);
+    return `<tr>
+      <td><input value="${esc(m.name)}" oninput="S.lmd[${i}].name=this.value;save()"></td>
+      <td><input type="number" value="${m.coef}" min="1" max="6" oninput="S.lmd[${i}].coef=+this.value;calcLmd(false)"></td>
+      <td><input type="number" step="0.25" value="${m.td}" min="0" max="20" oninput="S.lmd[${i}].td=+this.value;calcLmd(false)"></td>
+      <td><input type="number" step="0.25" value="${m.ex}" min="0" max="20" oninput="S.lmd[${i}].ex=+this.value;calcLmd(false)"></td>
+      <td style="text-align:center;font-weight:700;color:${avg>=10?'var(--green)':'var(--bad)'}">${avg.toFixed(2)}</td>
+    </tr>`;
+  }).join('');
+  calcLmd(false);
+}
+function addLmdRow(){S.lmd.push({name:'مقياس جديد',coef:2,td:12,ex:12});renderLmd()}
+function calcLmd(notify=true){
+  let sum=0,coefs=0;
+  S.lmd.forEach(m=>{
+    const avg=(m.td*0.4 + m.ex*0.6);
+    sum+=avg*m.coef;coefs+=m.coef;
+  });
+  const finalAvg=coefs?(sum/coefs):0;
+  $('#lmd-avg-tag').textContent=`المعدل: ${finalAvg.toFixed(2)} / 20`;
+  $('#comp-gpa').value=finalAvg.toFixed(2);
+  refreshCompSummary();
+  save();
+  if(notify)toast(`تم حساب المعدل (${finalAvg.toFixed(2)}) وتحديث محور الكفاءة الأكاديمية`);
+}
+
+function renderBank(){
+  $('#bank-list').innerHTML=S.bankItems.map(b=>`
+    <div class="app row" style="justify-content:space-between">
+      <div><b>${esc(b.title)}</b><br><span class="tag b">${esc(b.type)}</span> <small style="color:var(--mut)">${esc(b.date)}</small></div>
+      <button class="btn o sm" onclick="toast('جارٍ تحميل الملف بصيغة PDF...')">⬇ PDF</button>
+    </div>
+  `).join('');
+}
+function addBankItem(){
+  const t=$('#bank-title').value.trim();
+  if(!t){toast('أدخل عنوان المورد أولاً');return}
+  S.bankItems.unshift({title:t,type:$('#bank-type').value,date:'2026'});
+  $('#bank-title').value='';save();renderBank();
+  toast('تمت إضافة المورد إلى بنك الجامعة بنجاح');
+}
+
+async function generateQcm(){
+  const txt=$('#qcm-input').value.trim();
+  if(txt.length<30){toast('الصق نص محاضرة أطول قليلاً (30 حرفاً على الأقل)');return}
+  const out=$('#qcm-output');
+  out.innerHTML='<div class="app">⏳ جارٍ التحليل وتوليد الملخص والأسئلة...</div>';
+
+  const key=(S.geminiKey||'').trim();
+  if(key){
+    try{
+      const prompt=`لخص النص الأكاديمي التالي في 3 نقاط مركزة، ثم أنشئ سؤالين اختيار من متعدد (QCM) مع تحديد الإجابة الصحيحة. أعد النتيجة بصيغة HTML نظيف بدون markdown:\n${txt.slice(0,6000)}`;
+      const resp=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+      });
+      if(resp.ok){
+        const d=await resp.json();
+        out.innerHTML=`<div class="card" style="background:var(--card2)">${d.candidates[0].content.parts[0].text}</div>`;
+        return;
+      }
+    }catch(e){}
+  }
+
+  const sents=txt.split(/[.؟!\n]+/).map(s=>s.trim()).filter(s=>s.length>15);
+  const words=txt.split(/\s+/).filter(w=>w.length>4);
+  const kw=words[Math.floor(words.length/2)]||'المفهوم الأساسي';
+  out.innerHTML=`
+    <div class="card" style="background:var(--card2)">
+      <b style="color:var(--green)">📌 ملخص المحاضرة (وضع محلي):</b>
+      <ul style="margin:6px 0 12px;padding-inline-start:18px;font-size:12.5px">
+        ${sents.slice(0,3).map(s=>`<li>${esc(s)}.</li>`).join('')}
+      </ul>
+      <b style="color:#38BDF8">❓ سؤال اختباري مستخرج (QCM):</b>
+      <p style="font-size:12.5px;margin:6px 0">ما هو المفهوم المحوري الذي يرتكز عليه النص في الفقرة: «${esc((sents[0]||txt).slice(0,75))}...»؟</p>
+      <div class="row">
+        <button class="btn g sm" onclick="toast('✅ إجابة صحيحة!')">أ) ${esc(kw)}</button>
+        <button class="btn o sm" onclick="toast('❌ حاول مرة أخرى')">ب) التنظيم الإداري العام</button>
+      </div>
+    </div>`;
+}
+
+function buildCitation(){
+  const a=$('#ref-auth').value.trim()||'المؤلف';
+  const y=$('#ref-year').value.trim()||'2026';
+  const b=$('#ref-book').value.trim()||'عنوان المرجع';
+  const p=$('#ref-pub').value.trim()||'دار النشر';
+  const st=$('#ref-style').value;
+  const res=st==='apa'?`${a} (${y}). <i>${esc(b)}</i>. ${esc(p)}.`:`${a}, ${y}. <i>${esc(b)}</i>. ${esc(p)}.`;
+  const box=$('#ref-out');
+  box.style.display='block';
+  box.innerHTML=`<div style="margin-bottom:6px">${res}</div><button class="btn sm" onclick="navigator.clipboard?.writeText(this.parentElement.innerText.replace('نسخ المرجع','').trim());toast('تم نسخ المرجع')">نسخ المرجع</button>`;
+}
+
+/* ==== 5. السوق الجامعي 80/20 + ONDA Watermark + Chargily Pay ==== */
+function renderMarketplace(){
+  $('#wallet-bal').textContent=`الرصيد: ${S.wallet.toLocaleString()} دج`;
+  $('#mkt-list').innerHTML=S.mktItems.map(it=>`
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><span class="tag s">🔒 محمي بختم ONDA</span><b style="color:var(--green)">${it.price} دج</b></div>
+      <h3 style="font-size:14.5px;margin:7px 0 3px">${esc(it.title)}</h3>
+      <p style="font-size:12px;color:var(--mut)">التخصص: ${esc(it.spec)} · ${esc(it.author)}</p>
+      <small style="display:block;color:#a5b4fc;font-size:11px;margin:4px 0 9px">توزيع العائد: ${Math.round(it.price*0.8)} دج للمؤلف (80%) | ${Math.round(it.price*0.2)} دج للمنصة (20%)</small>
+      <button class="btn g sm" style="width:100%" onclick="buyMktItem(${it.id})">💳 شراء بالبطاقة الذهبية / CIB وتحميل PDF مختوم</button>
+    </div>
+  `).join('');
+
+  $('#mkt-txs').innerHTML=S.txs.length?`<div class="card" style="border-color:var(--blue)"><b>سجل المشتريات والختم الرقمي (ONDA)</b>${S.txs.map(t=>`<div class="app"><b>${esc(t.title)}</b><br><small style="color:var(--green)">✓ مدفوع (${t.price} دج) · ختم الحماية: ${esc(t.watermark)}</small></div>`).join('')}</div>`:'';
+}
+
+function publishMktItem(){
+  const title=$('#mkt-title').value.trim();
+  const price=parseInt($('#mkt-price').value,10)||400;
+  if(!title){toast('أدخل عنوان الملخص أولاً');return}
+  S.mktItems.unshift({id:Date.now(),title,spec:$('#mkt-spec').value.trim()||'عام',price,author:'حسابك (80% عائد)'});
+  $('#mkt-title').value='';save();renderMarketplace();
+  toast('تم نشر المورد مع تفعيل الحماية الرقمية ONDA');
+}
+
+function buyMktItem(id){
+  const it=S.mktItems.find(x=>x.id===id);
+  if(!it)return;
+  if(S.wallet<it.price){toast('الرصيد غير كافٍ');return}
+  S.wallet-=it.price;
+  const wm=`ONDA-UDL-${Math.floor(10000+Math.random()*89999)} | المرخص: طالب SBA`;
+  S.txs.unshift({title:it.title,price:it.price,watermark:wm});
+  save();renderMarketplace();
+  toast('✅ تم الدفع وتوليد نسخة PDF مختومة باسمك!');
+}
+
+/* ==== 6. المنحة، المرافق الـ 28، كراء الشقق والسيارات، والتنقل التشاركي Carpooling ==== */
+function steps(){
+  $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="step ${S.steps[i]?'d':''}"><input type="checkbox" data-i="${i}" ${S.steps[i]?'checked':''}><div><h4>${s[0]}</h4><p>${s[1]}</p>${s[3][0]=='#'?`<button class="lk" data-go="t-loc">${s[2]}</button>`:`<a href="${s[3]}" target="_blank" rel="noopener">${s[2]} ↗</a>`}</div></div>`).join('');
+  const n=S.steps.filter(Boolean).length;$('#prog').textContent=n+' / 5';$('#progBar').style.width=n*20+'%';
+}
+$('#steps').onchange=e=>{S.steps[e.target.dataset.i]=e.target.checked;save();steps()};
+function calc(){
+  const d=+S.dist||0,inc=+S.inc||0,min=S.g=='f'?30:50;
+  $$('#gender button').forEach(b=>b.classList.toggle('on',b.dataset.g==S.g));
+  $$('#chips .chip').forEach(c=>c.classList.toggle('on',+c.dataset.k==d));
+  $('#res').innerHTML=`<b>النتيجة (${S.g=='f'?'طالبة':'طالب'} - ${d} كم)</b>
+  <p>الإقامة: ${d>=min?`<span class="ok">مؤهل (المسافة ≥ ${min} كم)</span>`:`<span class="no">غير مؤهل، الشرط ≥ ${min} كم</span>`}</p>
+  <p>النقل الجامعي: ${d>=5?'<span class="ok">مؤهل لبطاقة النقل</span>':'<span class="no">نقل حضري عادي</span>'}</p>
+  <p>المنحة: ${inc<=1080000?'<span class="ok">مؤهل (الدخل ضمن السقف التقديري)</span>':'<span class="bad">الدخل فوق السقف التقديري 1,080,000 دج</span>'}</p>`;
+}
+$('#chips').innerHTML=COMM.map(c=>`<button class="chip" data-k="${c[1]}">${c[0]} (${c[1]} كم)</button>`).join('');
+$('#chips').onclick=e=>{const k=e.target.dataset.k;if(k){S.dist=+k;$('#dist').value=k;save();calc()}};
+$('#gender').onclick=e=>{const g=e.target.dataset.g;if(g){S.g=g;save();calc()}};
+$('#dist').oninput=e=>{S.dist=e.target.value;save();calc()};
+$('#inc').oninput=e=>{S.inc=e.target.value;save();calc()};
+
+let cat='all';
+function locs(){
+  const q=$('#q').value.trim();
+  const r=L.filter(x=>(cat=='all'||x[0]==cat)&&(!q||x.slice(2,6).join(' ').includes(q)));
+  $('#pills').innerHTML=CATS.map(c=>`<button class="pill ${c[0]==cat?'on':''}" data-c="${c[0]}">${c[1]} (${c[0]=='all'?L.length:L.filter(x=>x[0]==c[0]).length})</button>`).join('');
+  $('#locs').innerHTML=r.length?r.map(x=>`<div class="card loc"><span class="tag ${x[0]==D?'d':x[0]==V?'s':''}">${x[1]}</span><h3>${x[2]}</h3><p>📍 ${x[3]}</p><p>${x[5]}</p><p class="st">🚊 ${x[4]}</p><a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[6])}">فتح الموقع على خرائط Google</a></div>`).join(''):'<div class="empty">لا نتائج لهذا البحث.</div>';
+}
+$('#pills').onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;locs()}};
+$('#q').oninput=locs;
+
+function switchLocMode(m,btn){
+  ['places','housing','cars','carpool'].forEach(k=>{
+    const el=$('#loc-'+k+'-view');
+    if(el)el.style.display=(k===m?'block':'none');
+  });
+  btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+/* فرع كراء الشقق المشتركة للطلبة */
+function renderHousing(){
+  const z=$('#hs-zone').value,g=$('#hs-gender').value;
+  const list=S.housing.filter(h=>(!z||h.zone===z)&&(!g||h.gender===g));
+  $('#housing-list').innerHTML=list.length?list.map(h=>`
+    <div class="card loc">
+      <div class="row" style="justify-content:space-between">
+        <span class="tag b">${esc(h.gender)}</span>
+        <b style="color:var(--green)">${h.price.toLocaleString()} دج / شهر</b>
+      </div>
+      <h3>${esc(h.title)}</h3>
+      <p>📍 ${esc(h.zone)} · الأماكن المتبقية: <b>${h.spots}</b></p>
+      <p class="st">🚊 ${esc(h.tram)}</p>
+      <button class="btn g sm" style="width:100%;margin-top:9px" onclick="bookHousing(${h.id})">📩 طلب حجز مكان / تواصل مع المالك</button>
+    </div>
+  `).join(''):'<div class="empty">لا توجد شقق مطابقة للفلتر الحالي.</div>';
+}
+function addHousingItem(){
+  const title=$('#hs-title').value.trim();
+  if(!title){toast('أدخل عنوان الشقة أولاً');return}
+  S.housing.unshift({
+    id:Date.now(),title,zone:$('#hs-new-zone').value,gender:$('#hs-new-gen').value,
+    price:parseInt($('#hs-price').value,10)||8000,spots:parseInt($('#hs-spots').value,10)||1,
+    tram:'قريب من خط ترامواي سيدي بلعباس'
+  });
+  $('#hs-title').value='';save();renderHousing();
+  toast('✅ تم نشر عرض كراء الشقة بنجاح!');
+}
+function bookHousing(id){
+  const h=S.housing.find(x=>x.id===id);
+  if(!h)return;
+  if(h.spots>0)h.spots--;
+  save();renderHousing();
+  toast('✅ تم إرسال طلب الحجز وتأكيد هويتك الجامعية!');
+}
+
+/* فرع كراء السيارات للطلبة والباحثين */
+function renderCars(){
+  $('#cars-list').innerHTML=S.cars.map(c=>`
+    <div class="card loc">
+      <div class="row" style="justify-content:space-between">
+        <span class="tag s">🚘 ${esc(c.discount)}</span>
+        <b style="color:var(--green)">${c.price.toLocaleString()} دج / يوم</b>
+      </div>
+      <h3>${esc(c.model)}</h3>
+      <p>🏢 ${esc(c.agency)}</p>
+      <p style="font-size:11.5px;color:#a5b4fc;margin-top:4px">📋 الشروط: ${esc(c.cond)}</p>
+      <button class="btn sm" style="width:100%;margin-top:9px" onclick="toast('✅ تم إرسال طلب حجز السيارة بتعريفة الطالب المخفضة!')">🔑 حجز السيارة ببطاقة الطالب</button>
+    </div>
+  `).join('');
+}
+function addCarItem(){
+  const model=$('#car-model').value.trim();
+  if(!model){toast('أدخل نوع السيارة أولاً');return}
+  S.cars.unshift({
+    id:Date.now(),model,agency:$('#car-agency').value.trim()||'وكالة سيدي بلعباس',
+    price:parseInt($('#car-price').value,10)||4500,discount:'تعريفة طلبة UDL',cond:'رخصة سياقة + بطاقة الطالب'
+  });
+  $('#car-model').value='';save();renderCars();
+  toast('✅ تمت إضافة السيارة إلى القائمة!');
+}
+
+/* التنقل التشاركي Carpooling */
+const CARPOOLS=[
+  {from:'بلدية لمطار',to:'الجامعة المركزية / الدائرة',time:'07:30 صباحاً',seats:3,price:'100 دج',driver:'طالب ماستر 2 (موثق)'},
+  {from:'بوخنيفيس',to:'القطب الجامعي حي الوئام',time:'08:00 صباحاً',seats:2,price:'80 دج',driver:'طالب ليسانس (موثق)'},
+  {from:'سفيزف',to:'سيدي الجيلالي / كلية الطب',time:'07:45 صباحاً',seats:3,price:'120 دج',driver:'طالب دكتوراه (موثق)'}
+];
+function renderCarpool(){
+  $('#carpool-list').innerHTML=CARPOOLS.map(c=>`
+    <div class="app row" style="justify-content:space-between">
+      <div><b>${c.from} ⬅ ${c.to}</b><br><small style="color:var(--mut)">⏰ ${c.time} · ${c.driver} · المساهمة: ${c.price}</small></div>
+      <button class="btn g sm" onclick="toast('✅ تم حجز مقعدك وإرسال إشعار للسائق!')">حجز (${c.seats} مقاعد)</button>
+    </div>
+  `).join('');
+}
+
+/* ==== 7. المرشد الذكي العائم (Gemini API + Offline) ==== */
+async function askAiGuide(){
+  const inp=$('#ai-in');
+  const q=inp.value.trim();
+  if(!q)return;
+  inp.value='';
+  const box=$('#ai-msgs');
+  box.innerHTML+=`<div class="c-msg usr">${esc(q)}</div>`;
+  box.scrollTop=box.scrollHeight;
+
+  const key=(S.geminiKey||'').trim();
+  if(key){
+    try{
+      const resp=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({contents:[{parts:[{text:`أنت المرشد الذكي لجامعة جيلالي ليابس سيدي بلعباس. أجب باختصار ووضوح بالعربية على سؤال الطالب: ${q}`}]}]})
+      });
+      if(resp.ok){
+        const d=await resp.json();
+        const ans=d.candidates[0].content.parts[0].text;
+        box.innerHTML+=`<div class="c-msg bot">${esc(ans)}</div>`;
+        box.scrollTop=box.scrollHeight;
+        return;
+      }
+    }catch(e){}
+  }
+
+  let ans='يمكنك استخدام القوائم أعلاه للتنقل بين التربصات، كراء الشقق والسيارات، حاسبة المنحة، أو صانع العروض «مُعرِض».';
+  if(/كراء|شقق|سكن|سيار/.test(q))ans='يمكنك تصفح عروض كراء الشقق المشتركة (Colocation) وكراء السيارات بتخفيض الطلبة من تبويب «المرافق» في الأسفل.';
+  else if(/منح|إقام|بعد/.test(q))ans='شروط الإقامة الجامعية في سيدي بلعباس: 30 كم فأكثر للإناث و50 كم فأكثر للذكور. استخدم تبويب «المنحة» لحساب أهليتك بدقة.';
+  else if(/ترام|نقل|محط/.test(q))ans='يمر ترامواي سيدي بلعباس عبر الحديقة العامة، محطة الدائرة (الجامعة المركزية)، سيدي الجيلالي، وصولاً إلى القطب الجامعي حي الوئام.';
+  else if(/1275|ستارتاب|حاضن/.test(q))ans='القرار الوزاري 1275 يتيح لك مناقشة مذكرة تخرج (مؤسسة ناشئة / براءة اختراع) بمرافقة حاضنة الأعمال الجامعية (Incubator 1275).';
+  else if(/تربص|كفاء/.test(q))ans='توجه إلى تبويب «التربصات»، اجتز اختبار الكفاءات التكيفي، وستحصل فوراً على شهادة تقييم موثقة تُدمج داخل طلب التربص.';
+
+  box.innerHTML+=`<div class="c-msg bot">${esc(ans)}</div>`;
+  box.scrollTop=box.scrollHeight;
+}
+
+/* ==== 8. الرسم البياني لمؤشرات 1275 ==== */
+let bmcChartInst=null;
+function renderBmcChart(){
+  const cvs=$('#bmcChart');
+  if(!cvs||!window.Chart)return;
+  if(bmcChartInst)bmcChartInst.destroy();
+  bmcChartInst=new Chart(cvs,{
+    type:'bar',
+    data:{
+      labels:['الطلبة المسجلون','اختبارات الكفاءة','طلبات التربص الموثقة','عروض «مُعرِض»','حجوزات الكراء والتنقل'],
+      datasets:[{label:'مؤشرات النمو المتوقعة (السنة الأولى)',data:[1200,850,420,960,540],backgroundColor:['#7688f8','#34d399','#38bdf8','#f5b942','#a78bfa'],borderRadius:8}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#fff',font:{family:'Cairo'}}}},scales:{x:{ticks:{color:'#fff',font:{family:'Cairo',size:11}}},y:{ticks:{color:'#fff'}}}}
+  });
+}
+
+/* ==== 9. وحدة «مُعرِض» الكاملة (حاسوب + هاتف 16:9 بشريط تحكم في الأسفل دون تداخل) ==== */
+function updateAiStatus(){
+  const hasKey=!!(S.geminiKey&&S.geminiKey.trim());
+  $('#ex-apikey').value=S.geminiKey||'';
+  const st=$('#ai-status');
+  st.textContent=hasKey?'🤖 Gemini AI مفعل':'وضع محلي';
+  st.className='tag '+(hasKey?'d':'');
+}
+$('#ex-savekey').onclick=()=>{
+  S.geminiKey=$('#ex-apikey').value.trim();
+  save();updateAiStatus();
+  toast(S.geminiKey?'تم حفظ مفتاح Gemini API الخاص بك':'تم مسح المفتاح والعودة للوضع المحلي');
+};
+
+function makeDefaultSubSlide(style='bullets'){
+  return {
+    subtitle:'',style,chartType:'bar',text:'',
+    cards:[{title:'',text:''},{title:'',text:''}],
+    headers:['المعيار / البند','القيمة / النتيجة','الملاحظة / التقدير'],
+    rows:[['البند الأول','',''],['البند الثاني','','']],
+    chartRows:[{label:'الفئة الأولى',value:65},{label:'الفئة الثانية',value:48},{label:'الفئة الثالثة',value:32}],
+    diagCenter:'الفكرة المركزية',
+    diagNodes:[{title:'العنصر الأول',desc:'شرح العنصر الأول عند النقر عليه'},{title:'العنصر الثاني',desc:'شرح العنصر الثاني بالتفصيل'},{title:'العنصر الثالث',desc:'شرح العنصر الثالث بالتفصيل'}]
+  };
+}
+let B={introParas:[''],axes:[{title:'',slides:[makeDefaultSubSlide('bullets')]}]};
+let miniChartInstances={};
+function destroyMiniChart(key){if(miniChartInstances[key]){try{miniChartInstances[key].destroy()}catch(e){}delete miniChartInstances[key]}}
+
+function buildInteractiveSvg(centerText,nodes,isMini=false){
+  const W=1600,H=580,cx=800,cy=290;
+  const safeNodes=(nodes||[]).filter(n=>n.title&&n.title.trim());
+  const list=safeNodes.length?safeNodes:[{title:'عنصر 1',desc:''},{title:'عنصر 2',desc:''}];
+  const n=list.length,rx=540,ry=195;
+  let linesSvg='',nodesSvg='';
+  list.forEach((nd,i)=>{
+    const angle=(-Math.PI/2)+(i*(2*Math.PI/n));
+    const nx=Math.round(cx+rx*Math.cos(angle)),ny=Math.round(cy+ry*Math.sin(angle));
+    linesSvg+=`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#38BDF8" stroke-width="6"/>`;
+    const words=nd.title.trim().split(/\s+/);
+    const l1=words.slice(0,Math.ceil(words.length/2)).join(' '),l2=words.slice(Math.ceil(words.length/2)).join(' ');
+    nodesSvg+=`<g class="diagram-node" tabindex="0" role="button" data-step="${i}" data-title="${esc(nd.title)}" data-desc="${esc(nd.desc||nd.title)}"><circle class="node-shape" cx="${nx}" cy="${ny}" r="88" fill="#0D1117" stroke="#38BDF8" stroke-width="5"/><text x="${nx}" y="${l2?ny-8:ny+8}" text-anchor="middle" fill="#FFFFFF" font-size="25" font-weight="900">${esc(l1)}</text>${l2?`<text x="${nx}" y="${ny+24}" text-anchor="middle" fill="#FFFFFF" font-size="25" font-weight="900">${esc(l2)}</text>`:''}</g>`;
+  });
+  const cWords=(centerText||'المركز').trim().split(/\s+/);
+  const cl1=cWords.slice(0,Math.ceil(cWords.length/2)).join(' '),cl2=cWords.slice(Math.ceil(cWords.length/2)).join(' ');
+  return `<svg class="${isMini?'':'ex-svg'}" style="${isMini?'width:100%;height:155px;display:block':''}" viewBox="0 0 ${W} ${H}">${linesSvg}<circle cx="${cx}" cy="${cy}" r="124" fill="#FFD60A" stroke="#FFFFFF" stroke-width="5"/><text x="${cx}" y="${cl2?cy-10:cy+10}" text-anchor="middle" fill="#05070A" font-size="30" font-weight="900">${esc(cl1)}</text>${cl2?`<text x="${cx}" y="${cy+28}" text-anchor="middle" fill="#05070A" font-size="30" font-weight="900">${esc(cl2)}</text>`:''}${nodesSvg}</svg>`;
+}
+
+function mountChartOnCanvas(canvasEl,chartType,labels,values,isMini=false){
+  if(!canvasEl||!window.Chart)return null;
+  const palette=['#FFD60A','#4ADE80','#38BDF8','#F87171','#A78BFA','#FB923C'];
+  const isHbar=chartType==='hbar',isDoughnut=chartType==='doughnut';
+  return new Chart(canvasEl,{
+    type:isDoughnut?'doughnut':'bar',
+    data:{labels,datasets:[{label:'القيمة',data:values,backgroundColor:labels.map((_,i)=>palette[i%palette.length]),borderColor:'#05070A',borderWidth:isDoughnut?3:0,borderRadius:isDoughnut?0:6}]},
+    options:{indexAxis:isHbar?'y':'x',responsive:true,maintainAspectRatio:false,animation:{duration:isMini?0:350},plugins:{legend:{display:isDoughnut,position:'bottom',labels:{color:'#FFFFFF',font:{family:'Cairo',size:isMini?10:16,weight:'bold'}}}},scales:isDoughnut?{}:{x:{grid:{color:'rgba(255,255,255,.18)'},ticks:{color:'#FFD60A',font:{family:'Cairo',size:isMini?9:15,weight:'bold'}}},y:{beginAtZero:true,grid:{color:'rgba(255,255,255,.18)'},ticks:{color:'#FFFFFF',font:{family:'Cairo',size:isMini?9:15,weight:'bold'}}}}}
+  });
+}
+
+function updateSubSim(ai,si){
+  const el=document.getElementById(`sim-sub-${ai}-${si}`);if(!el)return;
+  const ax=B.axes[ai],sl=ax.slides[si],t=sl.subtitle.trim()||ax.title.trim()||`المحور ${ai+1}`,key=`sub_${ai}_${si}`;
+  destroyMiniChart(key);
+  let body='';
+  if(sl.style==='cards'){
+    const validCards=sl.cards.filter(c=>c.title.trim()||c.text.trim());
+    body=validCards.length?`<div class="sim-cards">${validCards.map(c=>`<div class="sim-card"><b>${esc(c.title||'عنوان البطاقة')}</b><span>${esc(c.text||'وصف مختصر...')}</span></div>`).join('')}</div>`:`<div style="color:#94a3b8;font-size:10.5px;text-align:center">املأ خانات البطاقات أعلاه لمشاهدة المحاكاة...</div>`;
+  }else if(sl.style==='table'){
+    body=`<table class="sim-tbl"><thead><tr>${sl.headers.map(h=>`<th>${esc(h||'عمود')}</th>`).join('')}</tr></thead><tbody>${sl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c||'-')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }else if(sl.style==='chart'){
+    body=`<div class="sim-chart-box"><canvas id="miniChart_${ai}_${si}"></canvas></div>`;
+  }else if(sl.style==='table_chart'){
+    body=`<div style="display:grid;grid-template-columns:1.1fr .9fr;gap:7px;align-items:stretch"><table class="sim-tbl"><thead><tr>${sl.headers.map(h=>`<th>${esc(h||'عمود')}</th>`).join('')}</tr></thead><tbody>${sl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c||'-')}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="sim-chart-box"><canvas id="miniChart_${ai}_${si}"></canvas></div></div>`;
+  }else if(sl.style==='diagram'){
+    body=`<div class="sim-svg-box">${buildInteractiveSvg(sl.diagCenter,sl.diagNodes,true)}</div>`;
+  }else{
+    const lines=(sl.text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    body=lines.length?`<ul class="sim-ul">${lines.slice(0,5).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:`<div style="color:#94a3b8;font-size:10.5px;text-align:center">اكتب النقاط أعلاه لمشاهدة محاكاة الشريحة...</div>`;
+  }
+  el.innerHTML=`<div class="sim-wrap"><div class="sim-label"><span>👁️ محاكاة الشريحة في العرض النهائي</span><span>${sl.style.toUpperCase()}</span></div><div class="sim-title">${esc(t)}</div>${body}</div>`;
+  if(sl.style==='chart'||sl.style==='table_chart'){
+    requestAnimationFrame(()=>{
+      const cvs=document.getElementById(`miniChart_${ai}_${si}`);
+      if(cvs){
+        const labels=sl.style==='chart'?sl.chartRows.map(r=>r.label||'فئة'):sl.rows.map(r=>r[0]||'بند');
+        const values=sl.style==='chart'?sl.chartRows.map(r=>parseFloat(r.value)||0):sl.rows.map(r=>{const num=r.slice(1).find(c=>!isNaN(parseFloat(String(c).replace(/,/g,''))));return num!==undefined?parseFloat(String(num).replace(/,/g,'')):0});
+        miniChartInstances[key]=mountChartOnCanvas(cvs,sl.chartType,labels,values,true);
+      }
+    });
+  }
+  updateSlideCountBadge();
+}
+
+function updateCoverSim(){
+  const title=$('#b-title').value.trim()||'عنوان البحث الأكاديمي',mod=$('#b-mod').value.trim(),fac=$('#b-fac').value.trim()||'جامعة جيلالي ليابس - سيدي بلعباس',stu=$('#b-stu').value.trim()||'الطالب(ة)',prof=$('#b-prof').value.trim()||'الأستاذ(ة) المشرف(ة)';
+  $('#sim-cover').innerHTML=`<div class="sim-wrap" style="text-align:center"><div class="sim-label"><span>👁️ محاكاة شريحة الغلاف (1)</span><span>COVER</span></div><div style="font-size:10px;color:#38BDF8;font-weight:800">${esc(fac)}${mod?' · '+esc(mod):''}</div><div style="font-size:14px;font-weight:900;color:#FFD60A;margin:5px 0">${esc(title)}</div><div style="display:flex;justify-content:space-around;font-size:10px;border-top:1px solid #38BDF8;padding-top:4px"><span>إعداد: <b>${esc(stu)}</b></span><span>إشراف: <b>${esc(prof)}</b></span></div></div>`;
+  updateSlideCountBadge();
+}
+function updateIntroSim(i){
+  const el=document.getElementById('sim-intro-'+i);if(!el)return;
+  const base=$('#b-intro-title').value.trim()||'مقدمة وإشكالية البحث',t=B.introParas.length>1?`${base} (${i+1}/${B.introParas.length})`:base;
+  const lines=(B.introParas[i]||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  el.innerHTML=`<div class="sim-wrap"><div class="sim-label"><span>👁️ محاكاة شريحة المقدمة</span><span>BULLETS</span></div><div class="sim-title">${esc(t)}</div>${lines.length?`<ul class="sim-ul">${lines.slice(0,5).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:`<div style="color:#94a3b8;font-size:10.5px;text-align:center">اكتب نقاط المقدمة أعلاه...</div>`}</div>`;
+  updateSlideCountBadge();
+}
+function updateConclSim(){
+  const t=$('#b-concl-title').value.trim()||'الخاتمة، النتائج والتوصيات',res=$('#b-res').value.split(/\r?\n/).filter(Boolean),recs=$('#b-recs').value.split(/\r?\n/).filter(Boolean);
+  $('#sim-concl').innerHTML=`<div class="sim-wrap"><div class="sim-label"><span>👁️ محاكاة شريحة الخاتمة والتوصيات</span><span>CONCLUSION</span></div><div class="sim-title">${esc(t)}</div><div class="sim-cards"><div class="sim-card" style="border-color:#4ADE80"><b style="color:#4ADE80">النتائج (${res.length})</b><span>${esc(res[0]||'تظهر النتائج هنا...')}</span></div><div class="sim-card"><b>التوصيات (${recs.length})</b><span>${esc(recs[0]||'تظهر التوصيات هنا...')}</span></div></div></div>`;
+  updateSlideCountBadge();
+}
+function updateRefsSim(){
+  const refs=$('#b-refs').value.split(/\r?\n/).filter(Boolean);
+  $('#sim-refs').innerHTML=`<div class="sim-wrap"><div class="sim-label"><span>👁️ محاكاة شريحة المراجع</span><span>REFERENCES</span></div><div class="sim-title">قائمة المصادر والمراجع</div>${refs.length?`<ul class="sim-ul">${refs.slice(0,4).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:`<div style="color:#94a3b8;font-size:10.5px;text-align:center">أضف المراجع أعلاه...</div>`}</div>`;
+  updateSlideCountBadge();
+}
+function updateSlideCountBadge(){
+  let cnt=2+(B.introParas.filter(p=>p.trim()).length||1);
+  B.axes.forEach(a=>{cnt+=a.slides.length||1});
+  if($('#b-res').value.trim()||$('#b-recs').value.trim())cnt++;
+  if($('#b-refs').value.trim())cnt++;
+  $('#total-slides-badge').textContent=`إجمالي الشرائح: ${cnt}`;
+}
+
+function renderSubSlideEditor(ai,si,sl){
+  if(sl.style==='table'||sl.style==='table_chart'){
+    return `<div class="grid-editor"><div class="row" style="justify-content:space-between;margin-bottom:5px"><small style="color:#FFD60A;font-weight:700">📋 شبكة الجدول (أعمدة أفقية × صفوف عمودية):</small><div class="row"><button class="btn o sm" onclick="addTableCol(${ai},${si})">+ عمود أفقي</button><button class="btn o sm" onclick="addTableRow(${ai},${si})">+ صف عمودي</button></div></div><table class="grid-table"><thead><tr>${sl.headers.map((h,ci)=>`<th><div style="display:flex;gap:3px;align-items:center"><input value="${esc(h)}" oninput="B.axes[${ai}].slides[${si}].headers[${ci}]=this.value;updateSubSim(${ai},${si})">${sl.headers.length>2?`<button class="btn bad" onclick="delTableCol(${ai},${si},${ci})">✕</button>`:''}</div></th>`).join('')}<th style="width:30px"></th></tr></thead><tbody>${sl.rows.map((r,ri)=>`<tr>${sl.headers.map((_,ci)=>`<td><input value="${esc(r[ci]||'')}" oninput="B.axes[${ai}].slides[${si}].rows[${ri}][${ci}]=this.value;updateSubSim(${ai},${si})"></td>`).join('')}<td>${sl.rows.length>1?`<button class="btn bad" onclick="B.axes[${ai}].slides[${si}].rows.splice(${ri},1);renderBuilder()">✕</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+  }else if(sl.style==='chart'){
+    return `<div class="grid-editor"><div class="row" style="justify-content:space-between;margin-bottom:5px"><small style="color:#4ADE80;font-weight:700">📊 خانات الرسم البياني:</small><button class="btn o sm" onclick="B.axes[${ai}].slides[${si}].chartRows.push({label:'',value:0});renderBuilder()">+ إضافة عمود</button></div>${sl.chartRows.map((cr,ri)=>`<div class="kv-row"><input value="${esc(cr.label)}" oninput="B.axes[${ai}].slides[${si}].chartRows[${ri}].label=this.value;updateSubSim(${ai},${si})"><input type="number" step="any" value="${esc(cr.value)}" oninput="B.axes[${ai}].slides[${si}].chartRows[${ri}].value=this.value;updateSubSim(${ai},${si})">${sl.chartRows.length>1?`<button class="btn bad" onclick="B.axes[${ai}].slides[${si}].chartRows.splice(${ri},1);renderBuilder()">✕</button>`:'<span></span>'}</div>`).join('')}</div>`;
+  }else if(sl.style==='cards'){
+    return `<div class="grid-editor"><div class="row" style="justify-content:space-between;margin-bottom:5px"><small style="color:#38BDF8;font-weight:700">🗂️ البطاقات المتجاورة:</small><button class="btn o sm" onclick="B.axes[${ai}].slides[${si}].cards.push({title:'',text:''});renderBuilder()">+ إضافة بطاقة</button></div>${sl.cards.map((cd,ci)=>`<div class="card-kv-row"><input value="${esc(cd.title)}" oninput="B.axes[${ai}].slides[${si}].cards[${ci}].title=this.value;updateSubSim(${ai},${si})"><input value="${esc(cd.text)}" oninput="B.axes[${ai}].slides[${si}].cards[${ci}].text=this.value;updateSubSim(${ai},${si})">${sl.cards.length>1?`<button class="btn bad" onclick="B.axes[${ai}].slides[${si}].cards.splice(${ci},1);renderBuilder()">✕</button>`:'<span></span>'}</div>`).join('')}</div>`;
+  }else if(sl.style==='diagram'){
+    return `<div class="grid-editor"><label style="margin-top:0;color:#FFD60A">◉ الدائرة المركزية:</label><input style="margin-bottom:7px;border-color:#FFD60A" value="${esc(sl.diagCenter)}" oninput="B.axes[${ai}].slides[${si}].diagCenter=this.value;updateSubSim(${ai},${si})"><div class="row" style="justify-content:space-between;margin-bottom:5px"><small style="color:#38BDF8;font-weight:700">⬡ العقد التفاعلية:</small><button class="btn o sm" onclick="B.axes[${ai}].slides[${si}].diagNodes.push({title:'',desc:''});renderBuilder()">+ إضافة عقدة</button></div>${sl.diagNodes.map((nd,ni)=>`<div class="card-kv-row"><input value="${esc(nd.title)}" oninput="B.axes[${ai}].slides[${si}].diagNodes[${ni}].title=this.value;updateSubSim(${ai},${si})"><input value="${esc(nd.desc)}" oninput="B.axes[${ai}].slides[${si}].diagNodes[${ni}].desc=this.value;updateSubSim(${ai},${si})">${sl.diagNodes.length>2?`<button class="btn bad" onclick="B.axes[${ai}].slides[${si}].diagNodes.splice(${ni},1);renderBuilder()">✕</button>`:'<span></span>'}</div>`).join('')}</div>`;
+  }
+  return `<textarea oninput="B.axes[${ai}].slides[${si}].text=this.value;updateSubSim(${ai},${si})" placeholder="اكتب نقاط هذه الشريحة (كل سطر يظهر كنقطة بارزة)...">${esc(sl.text)}</textarea>`;
+}
+function addTableCol(ai,si){const sl=B.axes[ai].slides[si];sl.headers.push('عمود '+(sl.headers.length+1));sl.rows.forEach(r=>r.push(''));renderBuilder()}
+function delTableCol(ai,si,ci){const sl=B.axes[ai].slides[si];sl.headers.splice(ci,1);sl.rows.forEach(r=>r.splice(ci,1));renderBuilder()}
+function addTableRow(ai,si){const sl=B.axes[ai].slides[si];sl.rows.push(new Array(sl.headers.length).fill(''));renderBuilder()}
+
+function renderBuilder(){
+  $('#intro-cnt').textContent=B.introParas.length+(B.introParas.length===1?' شريحة':' شرائح');
+  $('#intro-list').innerHTML=B.introParas.map((p,i)=>`<div class="para-item"><div class="para-head"><span>شريحة المقدمة (${i+1} من ${B.introParas.length})</span>${B.introParas.length>1?`<button class="btn bad" onclick="B.introParas.splice(${i},1);renderBuilder()">حذف</button>`:''}</div><textarea oninput="B.introParas[${i}]=this.value;updateIntroSim(${i})" placeholder="اكتب نقاط هذه الشريحة...">${esc(p)}</textarea><div id="sim-intro-${i}"></div></div>`).join('');
+  $('#axes-cnt').textContent=B.axes.length+(B.axes.length===1?' محور':' محاور');
+  $('#axes-list').innerHTML=B.axes.map((ax,ai)=>`<div class="sec-box"><div class="sec-head"><span class="tag b">المحور ${ai+1}</span>${B.axes.length>1?`<button class="btn bad" onclick="B.axes.splice(${ai},1);renderBuilder()">حذف المحور</button>`:''}</div><label>عنوان المحور / المبحث الرئيسي</label><input value="${esc(ax.title)}" oninput="B.axes[${ai}].title=this.value;B.axes[${ai}].slides.forEach((_,si)=>updateSubSim(${ai},si))" placeholder="عنوان المحور...">${ax.slides.map((sl,si)=>`<div class="para-item"><div class="para-head"><span>شريحة فرعية (${si+1})</span><div class="row"><select style="padding:4px 7px;font-size:11px;width:auto" onchange="B.axes[${ai}].slides[${si}].style=this.value;renderBuilder()"><option value="bullets" ${sl.style==='bullets'?'selected':''}>◄ نقاط مركزة</option><option value="cards" ${sl.style==='cards'?'selected':''}>🗂️ بطاقات</option><option value="table" ${sl.style==='table'?'selected':''}>📋 جدول</option><option value="chart" ${sl.style==='chart'?'selected':''}>📊 رسم بياني</option><option value="table_chart" ${sl.style==='table_chart'?'selected':''}>📋+📊 جدول + رسم</option><option value="diagram" ${sl.style==='diagram'?'selected':''}>🕸️ مخطط تفاعلي</option></select>${(sl.style==='chart'||sl.style==='table_chart')?`<select style="padding:4px 7px;font-size:11px;width:auto" onchange="B.axes[${ai}].slides[${si}].chartType=this.value;updateSubSim(${ai},${si})"><option value="bar" ${sl.chartType==='bar'?'selected':''}>أعمدة رأسية</option><option value="hbar" ${sl.chartType==='hbar'?'selected':''}>أعمدة أفقية</option><option value="doughnut" ${sl.chartType==='doughnut'?'selected':''}>دائري</option></select>`:''}${ax.slides.length>1?`<button class="btn bad" onclick="B.axes[${ai}].slides.splice(${si},1);renderBuilder()">✕</button>`:''}</div></div><input style="margin-bottom:6px" value="${esc(sl.subtitle)}" oninput="B.axes[${ai}].slides[${si}].subtitle=this.value;updateSubSim(${ai},${si})" placeholder="عنوان الشريحة الفرعية">${renderSubSlideEditor(ai,si,sl)}<div id="sim-sub-${ai}-${si}"></div></div>`).join('')}<div class="row" style="margin-top:8px"><button class="btn o sm" style="flex:1" onclick="addSubSlide(${ai},'bullets')">+ نقاط</button><button class="btn o sm" style="flex:1" onclick="addSubSlide(${ai},'table')">+ جدول</button><button class="btn o sm" style="flex:1" onclick="addSubSlide(${ai},'chart')">+ رسم بياني</button><button class="btn o sm" style="flex:1" onclick="addSubSlide(${ai},'diagram')">+ مخطط تفاعلي</button></div></div>`).join('');
+  updateCoverSim();B.introParas.forEach((_,i)=>updateIntroSim(i));B.axes.forEach((a,ai)=>a.slides.forEach((_,si)=>updateSubSim(ai,si)));updateConclSim();updateRefsSim();
+}
+function addIntroPara(){B.introParas.push('');renderBuilder()}
+function addAxis(){B.axes.push({title:'',slides:[makeDefaultSubSlide('bullets')]});renderBuilder()}
+function addSubSlide(ai,style='bullets'){B.axes[ai].slides.push(makeDefaultSubSlide(style));renderBuilder()}
+
+function appendChat(who,text){const box=$('#chat-msgs'),d=document.createElement('div');d.className='c-msg '+who;d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight}
+function sendChatCmd(preset){
+  const inp=$('#chat-in'),q=(preset||inp.value).trim();if(!q)return;if(!preset)inp.value='';
+  appendChat('usr',q);
+  const lastAi=B.axes.length-1;let reply='';
+  if(/جدول.*رسم|رسم.*جدول/.test(q)){addSubSlide(lastAi,'table_chart');B.axes[lastAi].slides.at(-1).subtitle='جدول وتمثيل بياني';renderBuilder();reply='تمت إضافة شريحة جدول + رسم بياني!'}
+  else if(/جدول/.test(q)){addSubSlide(lastAi,'table');B.axes[lastAi].slides.at(-1).subtitle='جدول مقارن';renderBuilder();reply='أضفتُ لك جدولاً بخانات أفقية وعمودية!'}
+  else if(/رسم|بيان/.test(q)){addSubSlide(lastAi,'chart');B.axes[lastAi].slides.at(-1).subtitle='التمثيل البياني';renderBuilder();reply='أضفتُ لك رسم بياني مع محاكاة فورية!'}
+  else if(/مخطط|تفاعلي/.test(q)){addSubSlide(lastAi,'diagram');B.axes[lastAi].slides.at(-1).subtitle='مخطط تفاعلي';renderBuilder();reply='أضفتُ لك مخططاً تفاعلياً (SVG)!'}
+  else if(/محور|مبحث/.test(q)){addAxis();renderBuilder();reply='تمت إضافة محور جديد.'}
+  else{addSubSlide(lastAi,'bullets');B.axes[lastAi].slides.at(-1).subtitle=q.slice(0,50);renderBuilder();reply='أنشأتُ لك شريحة جديدة لتعديلها.'}
+  appendChat('bot',reply);
+}
+
+function summarizeSentences(lines,maxBullets=4,maxWords=16){
+  const joined=lines.join(' ').replace(/\s+/g,' ').trim();if(!joined)return [];
+  const rawSents=joined.split(/(?<=[.؟!؛])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>14);
+  const picked=rawSents.length?rawSents:[joined],step=Math.max(1,Math.floor(picked.length/maxBullets)),out=[];
+  for(let i=0;i<picked.length&&out.length<maxBullets;i+=step){
+    const words=picked[i].split(/\s+/);
+    out.push(words.length>maxWords?words.slice(0,maxWords).join(' ')+'...':picked[i]);
+  }
+  return out;
+}
+
+async function populateBuilderFromText(rawText,fileName){
+  const key=(S.geminiKey||'').trim();
+  if(key){
+    try{
+      const prompt=`لخص نص البحث التالي في هيكل عرض تقديمي منظم في حدود 20 إلى 24 شريحة دون حشو نصي. أعد JSON فقط:\n{"title":"عنوان البحث","introParas":["فقرة 1","فقرة 2"],"axes":[{"title":"عنوان المحور","slides":[{"subtitle":"عنوان الشريحة","bullets":["نقطة 1","نقطة 2"]}]}],"res":["نتيجة 1"],"recs":["توصية 1"],"refs":["مرجع 1"]}\nالنص:\n${rawText.slice(0,24000)}`;
+      const resp=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.25,responseMimeType:'application/json'}})
+      });
+      if(resp.ok){
+        const data=await resp.json(),parsed=JSON.parse(data.candidates[0].content.parts[0].text);
+        if(parsed.title&&!$('#b-title').value.trim())$('#b-title').value=parsed.title;
+        if(Array.isArray(parsed.introParas)&&parsed.introParas.length)B.introParas=parsed.introParas;
+        if(Array.isArray(parsed.axes)&&parsed.axes.length){
+          B.axes=parsed.axes.map(a=>({title:a.title||'',slides:(a.slides||[]).map(s=>{const sub=makeDefaultSubSlide('bullets');sub.subtitle=s.subtitle||'';sub.text=(s.bullets||[]).join('\n');return sub})}));
+        }
+        if(Array.isArray(parsed.res))$('#b-res').value=parsed.res.join('\n');
+        if(Array.isArray(parsed.recs))$('#b-recs').value=parsed.recs.join('\n');
+        if(Array.isArray(parsed.refs))$('#b-refs').value=parsed.refs.join('\n');
+        renderBuilder();toast('🤖 تم تلخيص الملف بواسطة Gemini AI!');return;
+      }
+    }catch(e){}
+  }
+
+  const lines=rawText.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(fileName&&!$('#b-title').value.trim())$('#b-title').value=fileName.replace(/\.[^.]+$/,'');
+  let refs=[],bodyLines=[];
+  const refIdx=lines.findIndex(l=>/^(المراجع|المصادر|قائمة المصادر|Bibliographie|Références|References)\s*:?$/i.test(l));
+  if(refIdx>=0){refs=lines.slice(refIdx+1).slice(0,6);bodyLines=lines.slice(0,refIdx)}else bodyLines=lines;
+  const isMainHead=l=>l.length<=90&&/^(?:#{1,2}\s*|(?:المبحث|المحور|الفصل|الباب|مقدمة|خاتمة|Chapitre|Section|Introduction|Conclusion)\b)/i.test(l);
+  let secs=[],curSec={h:'',subs:[{sh:'',lines:[]}]};
+  bodyLines.forEach(l=>{
+    if(isMainHead(l)){if(curSec.h||curSec.subs.some(x=>x.lines.length))secs.push(curSec);curSec={h:l.replace(/^#{1,3}\s*/,''),subs:[{sh:'',lines:[]}]}}
+    else curSec.subs.at(-1).lines.push(l);
+  });
+  secs.push(curSec);
+  const mainSecs=secs.filter(s=>s.h||s.subs.some(x=>x.lines.length));
+  if(mainSecs.length){
+    B.axes=mainSecs.slice(0,6).map(s=>{
+      const sub=makeDefaultSubSlide('bullets');
+      sub.subtitle=s.h||'محور الدراسة';
+      sub.text=summarizeSentences(s.subs.flatMap(x=>x.lines),4,16).join('\n')||sub.subtitle;
+      return {title:s.h||'محور الدراسة',slides:[sub]};
+    });
+  }
+  if(refs.length)$('#b-refs').value=refs.join('\n');
+  renderBuilder();toast('⚡ تم تلخيص الملف وتوزيعه محلياً!');
+}
+
+$('#ex-file').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  $('#ex-fname').textContent='⏳ جارٍ قراءة وتلخيص: '+file.name;
+  try{
+    let extracted='';const ext=file.name.split('.').pop().toLowerCase();
+    if(ext==='pdf'&&window.pdfjsLib){
+      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const buf=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data:buf}).promise;
+      for(let i=1;i<=Math.min(pdf.numPages,35);i++){const page=await pdf.getPage(i),content=await page.getTextContent();extracted+=content.items.map(it=>it.str).join(' ')+'\n'}
+    }else if(ext==='docx'&&window.JSZip){
+      const buf=await file.arrayBuffer(),zip=await JSZip.loadAsync(buf),xml=await zip.file('word/document.xml').async('string'),doc=new DOMParser().parseFromString(xml,'text/xml');
+      extracted=[...doc.getElementsByTagName('w:p')].map(p=>[...p.getElementsByTagName('w:t')].map(t=>t.textContent).join('')).join('\n');
+    }else extracted=await file.text();
+    await populateBuilderFromText(extracted,file.name);
+    $('#ex-fname').textContent='✅ تم تلخيص: '+file.name;
+  }catch(err){$('#ex-fname').textContent='❌ تعذر قراءة الملف'}
+};
+
+$('#ex-demo').onclick=()=>{
+  $('#b-title').value='تحديات تطبيق القيادة الرقمية من وجهة نظر الموظفين';
+  $('#b-mod').value='إدارة الأعمال والقيادة الرقمية';
+  $('#b-fac').value='كلية العلوم الاقتصادية والتجارية وعلوم التسيير';
+  $('#b-stu').value='بن نوار إبراهيم';
+  $('#b-prof').value='د. الأستاذ المشرف';
+  B.introParas=['فرضت الثورة التكنولوجية على المؤسسات الانتقال إلى نماذج رقمية ذكية.\nأصبحت القيادة الرقمية ركيزة لتعزيز الابتكار والاستدامة التنافسية.'];
+  const diagSl=makeDefaultSubSlide('diagram');diagSl.subtitle='أبعاد القيادة الرقمية الأربعة';diagSl.diagCenter='القيادة الرقمية';
+  diagSl.diagNodes=[{title:'المواطنة الرقمية',desc:'الاستخدام الآمن والأخلاقي للتطبيقات الرقمية'},{title:'القيادة الرشيدة',desc:'نشر ثقافة التحول الرقمي ودعم الإبداع'},{title:'التميز المهني',desc:'رفع كفاءة الموظفين رقمياً'},{title:'التعلم الرقمي',desc:'توفير البنية التحتية والتكوين المستمر'}];
+  const tcSl=makeDefaultSubSlide('table_chart');tcSl.subtitle='الملخص الإحصائي لأبعاد القيادة الرقمية';tcSl.chartType='hbar';
+  tcSl.headers=['البعد','المتوسط','الانحراف','التقدير'];
+  tcSl.rows=[['ثقافة التعلم الرقمي','4.35','0.43','عالية جداً'],['التميز المهني','4.20','0.46','عالية'],['المواطنة الرقمية','4.15','0.48','عالية']];
+  B.axes=[{title:'المبحث الأول: الإطار المفاهيمي',slides:[diagSl]},{title:'المبحث الثاني: الدراسة التطبيقية',slides:[tcSl]}];
+  $('#b-res').value='تتوفر أبعاد القيادة الرقمية بمستوى مرتفع جداً بمتوسط عام 4.2132.';
+  $('#b-recs').value='تفعيل التعلم المصغر (Micro-learning) وتعزيز الأمن السيبراني.';
+  $('#b-refs').value='1. دراسة ميدانية حول القيادة الرقمية، جامعة سيدي بلعباس، 2026.';
+  renderBuilder();toast('📊 تم تحميل المثال الشامل!');
+};
+
+$('#ex-reset').onclick=()=>{
+  $('#b-title').value='';$('#b-mod').value='';$('#b-fac').value='';$('#b-stu').value='';$('#b-prof').value='';$('#b-res').value='';$('#b-recs').value='';$('#b-refs').value='';
+  B={introParas:[''],axes:[{title:'',slides:[makeDefaultSubSlide('bullets')]}]};renderBuilder();
+};
+
+const EX_LBL={
+  ar:{u:["الجمهورية الجزائرية الديمقراطية الشعبية","وزارة التعليم العالي والبحث العلمي","جامعة جيلالي ليابس - سيدي بلعباس"],by:"إعداد الطلبة",sup:"إشراف الأستاذ(ة)",mod:"المقياس",plan:"خطة العرض",intro:"مقدمة",concl:"الخاتمة",res:"النتائج المستخلصة",rec:"التوصيات",refs:"قائمة المصادر والمراجع"},
+  fr:{u:["République Algérienne Démocratique et Populaire","Ministère de l'Enseignement Supérieur","Université Djillali Liabès - SBA"],by:"Réalisé par",sup:"Encadré par",mod:"Module",plan:"Plan",intro:"Introduction",concl:"Conclusion",res:"Résultats",rec:"Recommandations",refs:"Références"},
+  en:{u:["People's Democratic Republic of Algeria","Ministry of Higher Education","Djillali Liabes University - SBA"],by:"Prepared by",sup:"Supervised by",mod:"Module",plan:"Outline",intro:"Introduction",concl:"Conclusion",res:"Results",rec:"Recommendations",refs:"References"}
+};
+
+function compileDeckFromBuilder(){
+  const title=$('#b-title').value.trim();if(!title){toast('أدخل عنوان البحث أولاً');return null}
+  const lang=$('#b-lang').value,L=EX_LBL[lang]||EX_LBL.ar,slides=[];
+  slides.push({type:'cover',u:L.u,fac:$('#b-fac').value.trim(),modLabel:L.mod,mod:$('#b-mod').value.trim(),title,byLabel:L.by,stu:$('#b-stu').value.trim(),supLabel:L.sup,prof:$('#b-prof').value.trim()});
+  const validAxes=B.axes.filter(a=>a.title.trim()||a.slides.length);
+  if(validAxes.length)slides.push({type:'plan',title:L.plan,introLabel:$('#b-intro-title').value.trim()||L.intro,axesTitles:validAxes.map((a,i)=>a.title.trim()||`المحور ${i+1}`),conclLabel:$('#b-concl-title').value.trim()||L.concl});
+  const introTitle=$('#b-intro-title').value.trim()||L.intro;
+  B.introParas.filter(p=>p.trim()).forEach((p,idx,arr)=>slides.push({type:'bullets',title:arr.length>1?`${introTitle} (${idx+1}/${arr.length})`:introTitle,bullets:p.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}));
+  validAxes.forEach((ax,ai)=>{
+    const axTitle=ax.title.trim()||`المحور ${ai+1}`;
+    ax.slides.forEach(sl=>{
+      const sTitle=sl.subtitle.trim()||axTitle;
+      if(sl.style==='table')slides.push({type:'table',title:sTitle,headers:[...sl.headers],rows:sl.rows.map(r=>[...r])});
+      else if(sl.style==='chart'){const valid=sl.chartRows.filter(r=>r.label.trim());slides.push({type:'chart',title:sTitle,chartType:sl.chartType||'bar',labels:valid.map(r=>r.label),values:valid.map(r=>parseFloat(r.value)||0)})}
+      else if(sl.style==='table_chart'){
+        const labels=sl.rows.map(r=>r[0]||'بند'),values=sl.rows.map(r=>{const num=r.slice(1).find(c=>!isNaN(parseFloat(String(c).replace(/,/g,''))));return num!==undefined?parseFloat(String(num).replace(/,/g,'')):0});
+        slides.push({type:'table_chart',title:sTitle,headers:[...sl.headers],rows:sl.rows.map(r=>[...r]),chartType:sl.chartType||'hbar',labels,values});
+      }else if(sl.style==='diagram')slides.push({type:'diagram',title:sTitle,center:sl.diagCenter||sTitle,nodes:sl.diagNodes.filter(n=>n.title.trim())});
+      else if(sl.style==='cards'){const cards=sl.cards.filter(c=>c.title.trim()||c.text.trim());slides.push({type:'cards',title:sTitle,cards:cards.length?cards:[{title:sTitle,text:''}]})}
+      else{const lines=(sl.text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);slides.push({type:'bullets',title:sTitle,bullets:lines.length?lines:[axTitle]})}
+    });
+  });
+  const resLines=$('#b-res').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),recLines=$('#b-recs').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(resLines.length||recLines.length)slides.push({type:'conclusion',title:$('#b-concl-title').value.trim()||L.concl,resLabel:L.res,res:resLines,recLabel:L.rec,recs:recLines});
+  const refLines=$('#b-refs').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(refLines.length)slides.push({type:'references',title:L.refs,items:refLines});
+  return {title,lang,slides,date:new Date().toLocaleDateString('ar-DZ')};
+}
+
+function buildTableHtml(headers,rows){
+  return `<div class="ex-table-wrap"><table class="ex-table">${headers.length?`<thead><tr>${headers.map((h,i)=>`<th class="${i>0?'num':''}" contenteditable="true">${esc(h)}</th>`).join('')}</tr></thead>`:''}<tbody>${rows.map((r,ri)=>`<tr class="${ri===rows.length-1&&rows.length>2?'total-row':''}">${r.map((c,ci)=>`<td class="${ci>0?'num':''}" contenteditable="true">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+let activeDeck=null,slideIdx=0,activeChartInstances=[],activeNodeIdx=-1;
+function destroyCharts(){activeChartInstances.forEach(c=>{try{c.destroy()}catch(e){}});activeChartInstances=[]}
+
+function renderAllSlidesInViewer(){
+  if(!activeDeck)return;destroyCharts();
+  const total=activeDeck.slides.length;
+  const slideDir=activeDeck.lang==='ar'?'rtl':'ltr';
+  $('#exViewport').innerHTML=activeDeck.slides.map((s,idx)=>{
+    const badge=`<span class="ex-badge">شريحة ${idx+1} من ${total}</span>`;let inner='';
+    if(s.type==='cover')inner=`<div class="ex-cover-box"><div class="ex-cover-uni">${s.u.map(esc).join('<br>')}${s.fac?'<br>'+esc(s.fac):''}</div>${s.mod?`<div style="margin-top:.8rem"><span class="ex-badge">${esc(s.modLabel)}: ${esc(s.mod)}</span></div>`:''}<h1 class="ex-cover-title" contenteditable="true">${esc(s.title)}</h1><div class="ex-cover-meta"><div><p style="color:#FFD60A;font-weight:900">${esc(s.byLabel)}:</p><p contenteditable="true">${esc(s.stu||'الطالب(ة)')}</p></div><div><p style="color:#FFD60A;font-weight:900">${esc(s.supLabel)}:</p><p contenteditable="true">${esc(s.prof||'الأستاذ(ة) المشرف(ة)')}</p></div><div><p style="color:#FFD60A;font-weight:900">السنة الجامعية:</p><p>2026 / 2027</p></div></div></div>`;
+    else if(s.type==='plan')inner=`<div class="ex-header"><h2 class="ex-title" contenteditable="true">${esc(s.title)}</h2>${badge}</div><div class="ex-body-fill"><ul class="ex-list"><li><span style="color:#FFD60A">1.</span> ${esc(s.introLabel)}</li>${s.axesTitles.map((t,i)=>`<li><span style="color:#38BDF8">${i+2}.</span> ${esc(t)}</li>`).join('')}<li><span style="color:#4ADE80">${s.axesTitles.length+2}.</span> ${esc(s.conclLabel)}</li></ul></div>`;
+    else if(s.type==='table')inner=`<div class="ex-header"><h2 class="ex-title" contenteditable="true">${esc(s.title)}</h2>${badge}</div><div class="ex-body-fill">${buildTableHtml(s.headers,s.rows)}</div>`;
+    else if(s.type==='chart')inner=`<div class="ex-header"><h2 class="ex-title" contenteditable="true">${esc(s.title)}</h2>${badge}</div><div class="ex-body-fill"><div class="ex-chart-box"><div class="ex-canvas-wrap" style="height:400px"><canvas id="exChart_${idx}"></canvas></div></div></div>`;
+    else if(s.type==='table_chart')inner=`<div class="ex-header"><h2 class="ex-title" contenteditable="true">${esc(s.title)}</h2>${badge}</div><div class="ex-body-fill"><div class="ex-grid-table-chart">${buildTableHtml(s.headers,s.rows)}<div class="ex-chart-box"><h3 class="ex-card-title" style="text-align:center">التمثيل البياني</h3><div class="ex-canvas-wrap"><canvas id="exChart_${idx}"></canvas></div></div></div></div>`;
+    else if(s.type==='diagram')inner=`<div class="ex-header"><h2 class="ex-title" contenteditable="true">${esc(s.title)}</h2>${badge}</div><div class="ex-diagram-stage">${buildInteractiveSvg(s.center,s.nodes,false)}</div>`;
+    else if(s.type==='cards'){const cls=s.cards.length>=3?'ex-grid-3':'ex-grid-2';inner=`<div class="ex-header"><h2 class="ex-title" contenteditable="true">${esc(s.title)}</h2>${badge}</div><div class="ex-body-fill"><div class="${cls}">${s.cards.map((c,ci)=>`<div class="ex-card ${ci%3===1?'cyan':ci%3===2?'green':''}"><h3 class="ex-card-title">${esc(c.title)}</h3><p>${esc(c.text)}</p></div>`).join('')}</div></div>`}
+    else if(s.type==='conclusion')inner=`<div class="ex-header"><h2 class="ex-title" contenteditable="true">${esc(s.title)}</h2>${badge}</div><div class="ex-body-fill"><div class="ex-grid-2">${s.res.length?`<div class="ex-card green"><h3 class="ex-card-title" style="color:#4ADE80">${esc(s.resLabel)}</h3><ul class="ex-list">${s.res.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}${s.recs.length?`<div class="ex-card"><h3 class="ex-card-title">${esc(s.recLabel)}</h3><ul class="ex-list">${s.recs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}</div></div>`;
+    else if(s.type==='references')inner=`<div class="ex-header"><h2 class="ex-title" contenteditable="true">${esc(s.title)}</h2>${badge}</div><div class="ex-body-fill"><ul class="ex-list">${s.items.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`;
+    else inner=`<div class="ex-header"><h2 class="ex-title" contenteditable="true">${esc(s.title)}</h2>${badge}</div><div class="ex-body-fill"><div class="ex-card"><ul class="ex-list">${s.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div></div>`;
+    return `<section class="ex-slide ${idx===slideIdx?'active':''}" dir="${slideDir}" id="exSlide_${idx}">${inner}</section>`;
+  }).join('');
+  activeDeck.slides.forEach((s,idx)=>{if(s.type==='chart'||s.type==='table_chart'){const canvas=document.getElementById(`exChart_${idx}`);if(canvas){const ch=mountChartOnCanvas(canvas,s.chartType,s.labels,s.values,false);if(ch)activeChartInstances.push(ch)}}});
+  $$('#exViewport .diagram-node').forEach(node=>{const st=parseInt(node.dataset.step,10);node.addEventListener('click',e=>{e.stopPropagation();highlightDiagramNode(st)})});
+  updateExSlideView();
+}
+
+function getCurrentSlideNodes(){const curEl=document.getElementById(`exSlide_${slideIdx}`);return curEl?[...curEl.querySelectorAll('.diagram-node')]:[]}
+function highlightDiagramNode(stepIdx){
+  const nodes=getCurrentSlideNodes(),tip=$('#diagram-tooltip');if(!nodes.length||stepIdx<0||stepIdx>=nodes.length){clearDiagramSelection();return}
+  activeNodeIdx=stepIdx;const target=nodes[stepIdx];
+  nodes.forEach((n,i)=>{n.classList.toggle('active-node',i===stepIdx);n.classList.toggle('dimmed-node',i!==stepIdx)});
+  $('#tooltipStepBadge').textContent=`عنصر ${stepIdx+1} من ${nodes.length}`;$('#tooltipTitle').textContent=target.dataset.title||'';$('#tooltipDesc').textContent=target.dataset.desc||'';tip.classList.add('visible');
+}
+function clearDiagramSelection(){activeNodeIdx=-1;getCurrentSlideNodes().forEach(n=>n.classList.remove('active-node','dimmed-node'));$('#diagram-tooltip').classList.remove('visible')}
+
+/* تحجيم الشريحة العرضية 16:9 مسبقاً وبشكل تناسبي دون انزياح جانبي عند أول فتح */
+function getViewportSize(){
+  const w = Math.min(window.innerWidth || 9999, document.documentElement.clientWidth || 9999);
+  const h = Math.min(window.innerHeight || 9999, document.documentElement.clientHeight || 9999);
+  return { w, h };
+}
+
+function fitMobileSlide(){
+  const viewer=$('#exViewer'),viewport=$('#exViewport');
+  if(!viewer||!viewport||!viewer.classList.contains('on'))return;
+  const { w, h } = getViewportSize();
+  const isMobileMode = w<=768 || (h<=520 && w<=950);
+  if(isMobileMode){
+    const maxW = Math.max(240, w - 16);
+    const maxH = Math.max(150, h - 136);
+    const scale = Math.min(maxW/1280, maxH/720);
+    viewport.style.width = Math.round(1280*scale) + 'px';
+    viewport.style.height = Math.round(720*scale) + 'px';
+    viewport.querySelectorAll('.ex-slide').forEach(sl=>{
+      sl.style.transform = `scale(${scale})`;
+      sl.style.transformOrigin = 'top left';
+    });
+  }else{
+    viewport.style.width='';
+    viewport.style.height='';
+    viewport.querySelectorAll('.ex-slide').forEach(sl=>{
+      sl.style.transform='';
+      sl.style.transformOrigin='';
+    });
+  }
+}
+
+function updateExSlideView(){
+  if(!activeDeck)return;clearDiagramSelection();const total=activeDeck.slides.length;
+  $$('.ex-slide').forEach((el,i)=>el.classList.toggle('active',i===slideIdx));
+  $('#exViewport').scrollTop=0;
+  $('#exCounter').textContent=`شريحة ${slideIdx+1} من ${total}`;
+  $('#mobileSlideCounter').textContent=`${slideIdx+1} / ${total}`;
+  $('#exPrev').disabled=$('#mobPrevBtn').disabled=(slideIdx===0);
+  $('#exNext').disabled=$('#mobNextBtn').disabled=(slideIdx===total-1);
+  fitMobileSlide();
+}
+
+function prevExSlide(){if(activeDeck&&slideIdx>0){slideIdx--;updateExSlideView()}}
+function nextExSlide(){if(activeDeck&&slideIdx<activeDeck.slides.length-1){slideIdx++;updateExSlideView()}}
+function closeExViewer(){
+  destroyCharts();
+  $('#exViewer').classList.remove('on');
+  document.body.classList.remove('viewer-open');
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+}
+
+function openDeck(deckObj){
+  if(!deckObj || !Array.isArray(deckObj.slides) || !deckObj.slides.length) return;
+  activeDeck=deckObj;
+  slideIdx=0;
+  document.body.classList.add('viewer-open');
+  $('#exViewer').classList.add('on');
+  fitMobileSlide();
+  renderAllSlidesInViewer();
+  fitMobileSlide();
+  requestAnimationFrame(fitMobileSlide);
+  setTimeout(fitMobileSlide, 80);
+}
+function setExFont(pt){document.documentElement.style.setProperty('--ex-font',pt+'pt');[18,20,24].forEach(s=>{const b=$('#fBtn'+s);if(b)b.classList.toggle('on',s===pt)})}
+function toggleExFullscreen(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen().catch(()=>{})}
+function toggleMobileFullscreen(){
+  const viewer=$('#exViewer');
+  if(!document.fullscreenElement){
+    const req=viewer.requestFullscreen||document.documentElement.requestFullscreen;
+    if(req){
+      req.call(viewer).then(()=>{
+        if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});
+        setTimeout(fitMobileSlide,150);
+      }).catch(()=>{});
+    }
+  }else if(document.exitFullscreen){
+    document.exitFullscreen().then(()=>setTimeout(fitMobileSlide,150)).catch(()=>{});
+  }
+}
+function toggleExToc(show){const m=$('#exTocModal');if(show&&activeDeck){$('#exTocGrid').innerHTML=activeDeck.slides.map((s,i)=>`<button class="ex-toc-btn" onclick="slideIdx=${i};updateExSlideView();toggleExToc(false)">${i+1}. ${esc(s.title)}</button>`).join('');m.classList.add('open')}else m.classList.remove('open')}
+function exportExPdf(){window.print()}
+
+function renderExList(){$('#ex-saved').innerHTML=S.exposes.length?`<div class="card"><b>عروضي المحفوظة (${S.exposes.length})</b>${S.exposes.map((e,idx)=>`<div class="app saved-item"><div class="saved-meta"><b style="color:var(--blue)">${esc(e.title)}</b><br><small style="color:var(--mut)">${e.slides.length} شرائح</small></div><div class="saved-actions"><button class="btn sm" onclick="openDeck(S.exposes[${idx}])">عرض</button><button class="btn bad" onclick="S.exposes.splice(${idx},1);save();renderExList()">حذف</button></div></div>`).join('')}</div>`:''}
+$('#ex-build-now').onclick=()=>{const deckObj=compileDeckFromBuilder();if(!deckObj)return;S.exposes.unshift(deckObj);save();renderExList();openDeck(deckObj)};
+$('#exClose').onclick=closeExViewer;
+$('#exPrev').onclick=prevExSlide;
+$('#exNext').onclick=nextExSlide;
+$('#exExportHtml').onclick=()=>{
+  if(!activeDeck)return;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));
+  a.download=(activeDeck.title.slice(0,25)||'expose')+'.html';a.click();toast('تم تصدير العرض كملف HTML');
+};
+
+/* دعم لوحة المفاتيح للتنقل بين الشرائح */
+document.addEventListener('keydown',e=>{
+  if(!$('#exViewer').classList.contains('on'))return;
+  if(e.key==='Escape')closeExViewer();
+  else if(e.key==='ArrowLeft')nextExSlide();
+  else if(e.key==='ArrowRight')prevExSlide();
+});
+
+/* دعم السحب باللمس (Swipe) للتنقل بين الشرائح على الهاتف */
+let touchStartX=0;
+document.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(!$('#exViewer').classList.contains('on'))return;
+  const diff=e.changedTouches[0].screenX-touchStartX;
+  if(Math.abs(diff)>50){diff>0?prevExSlide():nextExSlide()}
+},{passive:true});
+
+window.addEventListener('resize',fitMobileSlide);
+window.addEventListener('orientationchange',()=>setTimeout(fitMobileSlide,150));
+
+/* ==== التهيئة الأولية ==== */
+const nav=$('#nav'),ind=document.createElement('span');ind.className='ind';nav.prepend(ind);
+function mark(){const b=$('#nav button.on');if(b){ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+b.offsetLeft+'px)'}}
+
+theme();applyLang();steps();$('#dist').value=S.dist;$('#inc').value=S.inc;calc();
+locs();renderHousing();renderCars();renderCarpool();offers();apps();resetAdaptiveTest();if(S.comp.done)updateCompUI();
+renderLmd();renderBank();renderMarketplace();renderBuilder();renderExList();updateAiStatus();
+
+addEventListener('resize',mark);mark();if(document.fonts)document.fonts.ready.then(mark);
+$$('[data-n]').forEach(e=>{const n=+e.dataset.n;let t0;const f=t=>{t0=t0||t;const p=Math.min((t-t0)/900,1);e.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+</script>
+</body>
+</html>
